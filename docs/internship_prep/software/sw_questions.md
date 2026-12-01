@@ -39,4 +39,4 @@ Similar or even identical questions can be found on LeetCode.
     - List vs array
     - Performance advantage of Numpy
 - C/C++ questions
-    - See [Top Embedded C Interview Questions](https://www.interviewbit.com/embedded-c-interview-questions/)
+    - See [Top Embedded C Interview Questions](https://web.archive.org/web/20260612021224/https://www.interviewbit.com/embedded-c-interview-questions/)

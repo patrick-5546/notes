@@ -43,7 +43,7 @@ Implement:
     - Search for relevant Reddit posts
     - Can filter LeetCode problems by company using [LeetCode Patterns](https://seanprashad.com/leetcode-patterns/)
     - There may be an up-to-date repository that sorts Leetcode problems asked by companies by frequency
-        - [Here](https://github.com/hxu296/leetcode-company-wise-problems-2022) is the repository for 2022 (last updated May 2022)
+        - [The repository for 2022](https://github.com/hxu296/leetcode-company-wise-problems-2022) (last updated May 2022)
 
 #### After an online assessment or interview
 
@@ -116,7 +116,7 @@ For more, see Programiz [adjacency list](https://www.programiz.com/dsa/graph-adj
 
 Comparing two popular search algorithms.
 
-| Basis for comparision | Bread-first search                    | Depth-first search |
+| Basis for comparison  | Breadth-first search                  | Depth-first search |
 | --------------------- | ------------------------------------- | ------------------ |
 | Edge types            | Discovery and cross                   | Discovery and back |
 | Implemented using     | Queue                                 | Stack              |

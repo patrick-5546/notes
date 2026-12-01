@@ -4,7 +4,7 @@
 
 Zsh is a shell for Unix.
 
-Configuration file: [`.zshrc`](https://github.com/patrick-5546/dotfiles/blob/main/dot_zshrc.tmpl).
+Configuration file: [`.zshrc`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/dot_zshrc.tmpl).
 
 Resources:
 
@@ -26,7 +26,7 @@ changed the cursor shape for different modes, and mapped `jk` to exit insert mod
 I use a fork of it in my installation script because it is lightweight, fast, doesn't require sudo permissions,
 and works on both MacOS and Linux.
 
-Installation script: [`run_install-unix.sh.tmpl`](https://github.com/patrick-5546/dotfiles/blob/main/run_install-unix.sh.tmpl).
+Installation script: [`run_install-unix.sh.tmpl`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/run_install-unix.sh.tmpl).
 
 ### Atuin
 
@@ -46,7 +46,7 @@ Configuration files:
 
 [Bpytop](https://github.com/aristocratos/bpytop) is a detailed and aesthetic CLI resource monitor.
 
-Configuration file: [`.config/bpytop/bpytop.conf`](https://github.com/patrick-5546/dotfiles/blob/main/dot_config/bpytop/bpytop.conf).
+Configuration file: [`.config/bpytop/bpytop.conf`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/dot_config/bpytop/bpytop.conf).
 
 ### Dust
 

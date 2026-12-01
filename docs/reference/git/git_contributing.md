@@ -39,7 +39,7 @@ Creating a pull request:
 - Add reviewers to test the pull request
 - Once the pull request is ready to merge into the main branch, I recommend the "Squash and Merge" merge method to keep the main branch commit history clear and concise,
 or "Rebase and Merge" for hotfixes and one off commits
-    - Learn more about GitHub merge types and best practices [here](https://rietta.com/blog/github-merge-types/)
+    - Learn more about [GitHub merge types and best practices](https://rietta.com/blog/github-merge-types/)
 
 ## Updating your local repository
 
