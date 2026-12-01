@@ -33,12 +33,10 @@ nav = [
         ] },
     ] },
     { "Internship Preparation" = [
-        # Disclaimer: not a learning resource, but for brush up / review / knowledge check.
         "internship_prep/index.md",
         { "Applications" = "internship_prep/applications.md" },
         { "Interview Preparation" = "internship_prep/interview_prep.md" },
         { "Hardware Interviews" = [
-            # Definitions list for each topic, use abbreviations.
             { "Reference" = "internship_prep/hardware/hw_reference.md" },
             { "Questions" = "internship_prep/hardware/hw_questions.md" },
         ] },
@@ -153,14 +151,15 @@ strict = false
 
 [project.plugins.glightbox]
 
-# llms.txt and llms-full.txt for language models, and a page's "Copy as Markdown" button.
+# llms.txt and llms-full.txt for language models, and the "Copy as Markdown" button, which only the
+# pages in a section get.
 [project.plugins.llmstxt]
 full_output = "llms-full.txt"
-# A section's pages. In these patterns, `**/` matches one or more folders, but not none.
+# A section's pages. `*` also matches the pages in nested folders.
 sections."About" = ["index.md", "profile.md"]
-sections."Setup" = ["setup/*.md", "setup/**/*.md"]
-sections."Internship Preparation" = ["internship_prep/*.md", "internship_prep/**/*.md"]
-sections."Reference" = ["reference/*.md", "reference/**/*.md"]
+sections."Setup" = ["setup/*.md"]
+sections."Internship Preparation" = ["internship_prep/*.md"]
+sections."Reference" = ["reference/*.md"]
 
 [project.markdown_extensions]
 abbr = {}
