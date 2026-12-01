@@ -75,11 +75,8 @@ Dependabot proposes weekly updates for the Python packages and the workflows' ac
 major Python updates come separately.
 Most compromised releases are found and pulled within days, so every update takes only releases at least a week old:
 Dependabot waits a week, and `exclude-newer` in `pyproject.toml` sets the limit for uv.
-To update by hand:
-
-- **Python packages:** edit `pyproject.toml` if needed, then run `uv lock --upgrade`.
-- **KaTeX:** change its version in the jsDelivr URLs in `zensical.toml`, to a
-  [release](https://github.com/KaTeX/KaTeX/releases) at least a week old.
+To update the Python packages by hand, edit `pyproject.toml` if needed, then run `uv lock --upgrade`.
+KaTeX, which typesets the math, is the latest 0.x release, which jsDelivr serves, so it updates itself.
 
 ## Conventions
 

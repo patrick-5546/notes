@@ -64,14 +64,14 @@ nav = [
     { "About Me" = "profile.md" },
 ]
 
-# KaTeX typesets the math.
+# KaTeX typesets the math. As in Zensical's docs, it's the latest 0.x release, so it updates itself.
 extra_css = [
-    "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css",
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.css",
 ]
 extra_javascript = [
     "javascripts/katex.js",
-    "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js",
-    "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/contrib/auto-render.min.js",
 ]
 
 [project.theme]
