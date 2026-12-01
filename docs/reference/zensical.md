@@ -25,10 +25,10 @@ and it is where the team now develops new features, so I moved the site to it.
 | `docs/` | A Markdown file for every page, and the images and JavaScript they use |
 | `includes/abbreviations.md` | The glossary, which every page gets |
 | `zensical.toml` | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
-| `pyproject.toml`, `uv.lock` | Zensical and the linters, with their locked versions, and the linters' settings |
 | `zensical-studio.toml` | Zensical Studio's lint rules |
-| `lychee.toml` | The settings for checking the links to other sites |
-| `Makefile` | The tasks for previewing, building, and checking the site |
+
+The [README](https://github.com/patrick-5546/notes) explains how to install Zensical and run it,
+and the repository's other tools.
 
 ### Page Tree Example
 
@@ -75,8 +75,8 @@ View the [authoring guide](https://zensical.org/docs/authoring/markdown/) for wh
 
     Syntax highlighting for inline code: Python's `#!python range()` function...
 
-    ``` toml title="Embed of pyproject.toml" linenums="1"
-    --8<-- "pyproject.toml"
+    ``` toml title="Embed of zensical.toml" linenums="1"
+    --8<-- "zensical.toml"
     ```
 
 ### Content tabs, icons, glossary
@@ -130,48 +130,12 @@ graph LR
 ==Highlighted==, ^^inserted^^, and ~~deleted~~ text; H~2~O and 2^10^.
 See [diagrams](https://zensical.org/docs/authoring/diagrams/) and [formatting](https://zensical.org/docs/authoring/formatting/).
 
-## Tooling
+## Building and Deploying
 
-[uv](https://docs.astral.sh/uv/) installs the Python version in `.python-version`, Zensical, and the linters,
-with the versions locked in `uv.lock`. The Makefile runs each tool through `uv run`.
-The [README](https://github.com/patrick-5546/notes) lists its tasks and the editor setup,
-and explains how the dependencies are updated.
-
-- [rumdl](https://rumdl.dev/flavors/mkdocs/) lints and formats the Markdown. Its `mkdocs` flavor understands
-    Python Markdown's extensions, such as admonitions, content tabs, and snippets.
-- [typos](https://github.com/crate-ci/typos) checks the spelling.
-- [actionlint](https://github.com/rhysd/actionlint) checks the workflows for mistakes,
-    and [zizmor](https://docs.zizmor.sh/audits/) for security problems.
-- Each build checks the site's own links and anchors, and [lychee](https://lychee.cli.rs/) checks the links to other sites.
-
-??? quote "Makefile for this project"
-
-    ``` makefile title="Makefile" linenums="1"
-    --8<-- "Makefile"
-    ```
-
-## CI / CD Using GitHub Actions
-
-### Lint and Build
-
-The CI workflow runs on every push and pull request to the main branch.
-It lints the site and builds it, checking out the whole Git history for the pages' revision dates.
-The build is the check for broken links and anchors, and missing snippets.
-A ruleset only lets a pull request merge into the main branch once both jobs pass.
-
-??? quote "CI workflow for this project"
-
-    ``` yaml title=".github/workflows/ci.yml" linenums="1"
-    --8<-- ".github/workflows/ci.yml"
-    ```
-
-### Deploy
-
+Every push and pull request builds the site in strict mode, which fails on a broken link or anchor,
+or a missing snippet. Each build checks out the whole Git history, which the pages' revision dates come from.
 The Deploy workflow builds the site again on every push to the main branch, and on demand,
 then deploys it to GitHub Pages. Only its deploy job can publish the site.
-
-The actions are pinned to commit SHAs, each job only gets the permissions it needs,
-and the checkouts don't keep Git credentials: practices that zizmor checks for.
 
 ??? quote "Deploy workflow for this project"
 
@@ -179,20 +143,7 @@ and the checkouts don't keep Git credentials: practices that zizmor checks for.
     --8<-- ".github/workflows/deploy.yml"
     ```
 
-### Check Links
-
-Other sites can change at any time, so the Links workflow checks the links to them every Saturday, and on demand.
-Sites that refuse automated requests are excluded in `lychee.toml`.
-
-??? quote "Links workflow for this project"
-
-    ``` yaml title=".github/workflows/links.yml" linenums="1"
-    --8<-- ".github/workflows/links.yml"
-    ```
-
-### Resources
-
-- [Schedule workflow runs](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule)
+- [Publish your site](https://zensical.org/docs/publish-your-site/) with Zensical
 - [Publish to GitHub Pages with a custom workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
 
 ## Example Sites

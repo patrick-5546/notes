@@ -2,8 +2,7 @@
 
 My notes on various programming-related topics, published at <https://patrick-5546.github.io/notes/>.
 The site is built with [Zensical](https://zensical.org/), and its
-[Zensical page](https://patrick-5546.github.io/notes/reference/zensical/) explains how,
-from the repository's layout to CI and deployment.
+[Zensical page](https://patrick-5546.github.io/notes/reference/zensical/) explains how it's set up and deployed.
 
 ## Setup
 
@@ -54,6 +53,17 @@ for example, `GH_TOKEN=$(gh auth token) make lint`.
 Opening the repository in VS Code recommends [Zensical Studio](https://zensical.org/studio/), with the other extensions
 in `.vscode/extensions.json`. Studio previews the pages, completes links, anchors, snippets, and icons,
 and lints and formats the pages as you write. It reads the icons from Zensical in `.venv/`, so run `uv sync` first.
+
+## CI
+
+- The [CI workflow](.github/workflows/ci.yml) runs `make lint` and `make build` on every push and pull request.
+- The [Links workflow](.github/workflows/links.yml) runs `make links` every Saturday, on demand,
+  and on pull requests that change it or `lychee.toml`, which excludes the sites that refuse automated requests.
+- The [Deploy workflow](.github/workflows/deploy.yml) publishes the site, as the
+  [Zensical page](https://patrick-5546.github.io/notes/reference/zensical/#building-and-deploying) explains.
+
+The workflows pin their actions to commit SHAs, give each job only the permissions it needs,
+and don't keep Git credentials: practices that zizmor checks for.
 
 ## Updating Dependencies
 
