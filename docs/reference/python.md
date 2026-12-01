@@ -79,13 +79,13 @@ Bundle all the packages and their versions to run an application so that they do
 
 4. Create/update the `requirements.txt` file (to record the versions of packages used in the project)
 
-    ```
+    ``` sh
     pip freeze > requirements.txt
     ```
 
 5. Exit the virtual environment
 
-    ```
+    ``` sh
     deactivate
     ```
 

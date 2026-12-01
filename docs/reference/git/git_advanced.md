@@ -14,7 +14,7 @@ before force pushing it to the remote repository with `git push -f`.
 
 Assume the following history exists and the current branch is "topic":
 
-```
+``` text
           A---B---C topic
          /
     D---E---F---G main
@@ -22,14 +22,14 @@ Assume the following history exists and the current branch is "topic":
 
 From this point, the result of either of the following commands:
 
-```
+``` sh
 git rebase main
 git rebase main topic
 ```
 
 would be:
 
-```
+``` text
                   A'--B'--C' topic
                  /
     D---E---F---G main
@@ -37,7 +37,7 @@ would be:
 
 If the local main branch is outdated with the remote main branch, use
 
-```
+``` sh
 git rebase origin/main
 ```
 
@@ -51,7 +51,7 @@ Running git rebase with the `-i` flag begins an interactive rebasing session.
 Instead of blindly moving all of the commits to the new base, interactive rebasing gives you the opportunity to alter individual commits in the process.
 This lets you clean up history by removing, splitting, and altering an existing series of commits.
 
-```
+``` sh
 git rebase -i main
 ```
 
@@ -87,19 +87,19 @@ In case of conflict, git rebase will stop at the first problematic commit and le
 You can use git diff to locate the markers (<<<<<<) and make edits to resolve the conflict.
 For each file you edit, you need to tell Git that the conflict has been resolved, typically this would be done with
 
-```
+``` sh
 git add <filename>
 ```
 
 After resolving the conflict manually and updating the index with the desired resolution, you can continue the rebasing process with
 
-```
+``` sh
 git rebase --continue
 ```
 
 Alternatively, you can undo the git rebase with
 
-```
+``` sh
 git rebase --abort
 ```
 

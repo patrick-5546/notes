@@ -14,31 +14,17 @@ package = false
 exclude-newer = "7 days"
 
 [tool.rumdl]
-# Recognize Python Markdown and its extensions, such as admonitions, content tabs and snippets.
+# Python Markdown, which nests lists, and the content of admonitions and tabs, by four spaces, and
+# its extensions, such as admonitions, content tabs and snippets.
 flavor = "mkdocs"
-# Code blocks without a language, such as shell commands.
-disable = ["MD040"]
+# No line length limit, as in Zensical's own docs.
+disable = ["MD013"]
 # The issue template's bold prompts, and its blank lines to fill in.
 exclude = [".github/ISSUE_TEMPLATE"]
 
-[tool.rumdl.MD004]
-style = "dash"
-
-[tool.rumdl.MD007]
-# Python Markdown nests lists, and content in admonitions and tabs, by four spaces.
-indent = 4
-style = "fixed"
-
-[tool.rumdl.MD013]
-line-length = 180
-# Table rows cannot wrap.
-tables = false
-
 [tool.rumdl.MD033]
+# An image's caption.
 allowed-elements = ["figure", "figcaption"]
-
-[tool.rumdl.MD035]
-style = "---"
 
 [tool.rumdl.MD076]
 # A list item's admonition or table needs a blank line before it, which leaves the list's other

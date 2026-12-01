@@ -296,7 +296,7 @@ Let $B,B_H,B_L$ be defined a similar matter. Therefore,
 
 *Serial (multi-cycle) multiplier:*
 
-```
+``` text
 P = 0
 while B != 0:
     if B(0) == 1:
