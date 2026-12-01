@@ -1,15 +1,24 @@
 name: Links
 
 # Other sites can change at any time, so lychee checks the links to them every week, and on demand.
-# The site's own links are checked by every build.
+# It also runs on pull requests that change how it checks them. The site's own links are checked by
+# every build.
 on:
   schedule:
     # Every Saturday at 11:00 UTC
     - cron: "0 11 * * 6"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/links.yml
+      - lychee.toml
 
 permissions:
   contents: read
+
+env:
+  # Fail instead of updating uv.lock, including in the uv runs that make starts.
+  UV_LOCKED: "1"
 
 jobs:
   lychee:
@@ -19,7 +28,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Reads lychee.toml. GitHub's token raises its rate limit for github.com links.
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
-        with:
-          args: --no-progress docs includes README.md
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      # uv installs the lychee that uv.lock pins, which reads lychee.toml.
+      - name: Check links
+        env:
+          # Raises lychee's rate limit for github.com links.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: make links

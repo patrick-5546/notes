@@ -32,7 +32,7 @@ On Windows, run the tasks in WSL.
 | `make build` | Build the site into `site/`, as CI does; a broken link or anchor fails it |
 | `make lint` | Check the Markdown with rumdl, the spelling with typos, and the GitHub workflows with actionlint and zizmor |
 | `make format` | Fix what rumdl can in the Markdown |
-| `make links` | Check the links to other sites with [lychee](https://lychee.cli.rs/), which needs installing separately |
+| `make links` | Check the links to other sites with [lychee](https://lychee.cli.rs/), which uv installs the first time |
 | `make clean` | Remove the built site and the build caches |
 
 `make help` lists the tasks. zizmor runs its online audits when `GH_TOKEN` is set,

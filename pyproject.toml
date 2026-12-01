@@ -47,3 +47,6 @@ dev = [
     "typos>=1.52.2",
     "zizmor>=1.33.1",
 ]
+links = [
+    "lychee-bin>=0.24.2",
+]
