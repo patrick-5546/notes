@@ -2,9 +2,9 @@
 
 ## Conventions
 
-- [PEP 8 styling guideline walkthrough](https://realpython.com/python-pep8/)
+-   [PEP 8 styling guideline walkthrough](https://realpython.com/python-pep8/)
     - [Using the flake8 linter](https://flake8.pycqa.org/en/latest/user/invocation.html) - checks for errors (including failing to comply with PEP 8 guidelines
-- [Meaning and naming conventions around single and double underscores](https://dbader.org/blog/meaning-of-underscores-in-python)
+-   [Meaning and naming conventions around single and double underscores](https://dbader.org/blog/meaning-of-underscores-in-python)
 
 ## Imports
 
@@ -15,16 +15,17 @@
 
 Package installer.
 
-| Command | Description |
-| ------- | ----------- |
-| `pip install <package>` | Install the latest version of a package |
-| `pip install <package>==<version>` | Install the specified version of a package |
-| `pip install -r requirements.txt` | Install the packages from a `requirements.txt` file |
-| `pip list --outdated` | View outdated packages |
-| `pip install --upgrade <package>` | Upgrade the desired packages |
-| `pip uninstall <package>` | Uninstall a package |
+| Command                            | Description                                         |
+| ---------------------------------- | --------------------------------------------------- |
+| `pip install <package>`            | Install the latest version of a package             |
+| `pip install <package>==<version>` | Install the specified version of a package          |
+| `pip install -r requirements.txt`  | Install the packages from a `requirements.txt` file |
+| `pip list --outdated`              | View outdated packages                              |
+| `pip install --upgrade <package>`  | Upgrade the desired packages                        |
+| `pip uninstall <package>`          | Uninstall a package                                 |
 
 !!! tip ""
+
     If pip has not been added to the path, replace `pip` with `python -m pip` in the commands above.
 
 ## Pyenv
@@ -47,7 +48,7 @@ Easily switch between multiple versions of Python.
 
 Bundle all the packages and their versions to run an application so that they do not conflict with the globally installed python packages.
 
-1. Create virtual environment directory (suggested name: `.venv`).
+1.  Create virtual environment directory (suggested name: `.venv`).
 
     === ":material-microsoft-windows: Windows"
 
@@ -61,7 +62,7 @@ Bundle all the packages and their versions to run an application so that they do
         python3 -m venv .venv
         ```
 
-2. Activate virtual environment. Use the active shell's corresponding `activate` script.
+2.  Activate virtual environment. Use the active shell's corresponding `activate` script.
 
     === ":material-powershell: Windows Powershell"
 
@@ -75,21 +76,22 @@ Bundle all the packages and their versions to run an application so that they do
         source .venv/bin/activate
         ```
 
-3. Install the required packages: [pip section](#pip)
+3.  Install the required packages: [pip section](#pip)
 
-4. Create/update the `requirements.txt` file (to record the versions of packages used in the project)
+4.  Create/update the `requirements.txt` file (to record the versions of packages used in the project)
 
     ``` sh
     pip freeze > requirements.txt
     ```
 
-5. Exit the virtual environment
+5.  Exit the virtual environment
 
     ``` sh
     deactivate
     ```
 
 !!! tip "VS Code integration"
+
     After selecting `.venv/bin/python` to be the Python interpreter, terminals and debuggers will run
     in the virtual environment by default.
 

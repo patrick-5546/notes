@@ -65,26 +65,26 @@ Resources:
 
 In addition to the Vim extension and language and framework extension packs, I found the following extensions to be useful:
 
-| Extension Name | Description |
-| ----------- | ------------------------------------ |
-| Edit csv | View and edit csv files with a table UI |
-| Git History | View git log, file history, compare branches or commits |
-| GitLens | See who committed each line of code and when they did it |
-| Live Share Extension Pack | Real-time collaborative development |
-| Path Intellisense | Autocomplete filenames |
-| Peacock | Change workspace border color to be able to quickly identify workspaces |
-| Remote Development | Support for development using WSL, SSH, and Docker |
-| toggle semicolon | ++ctrl+semicolon++ to add or remove the semicolon at the end of a line |
-| vscode-icons | Clean file icons for the file explorer |
-| vscode-pdf | Display pdf file in VS Code |
+| Extension Name            | Description                                                             |
+| ------------------------- | ----------------------------------------------------------------------- |
+| Edit csv                  | View and edit csv files with a table UI                                 |
+| Git History               | View git log, file history, compare branches or commits                 |
+| GitLens                   | See who committed each line of code and when they did it                |
+| Live Share Extension Pack | Real-time collaborative development                                     |
+| Path Intellisense         | Autocomplete filenames                                                  |
+| Peacock                   | Change workspace border color to be able to quickly identify workspaces |
+| Remote Development        | Support for development using WSL, SSH, and Docker                      |
+| toggle semicolon          | ++ctrl+semicolon++ to add or remove the semicolon at the end of a line  |
+| vscode-icons              | Clean file icons for the file explorer                                  |
+| vscode-pdf                | Display pdf file in VS Code                                             |
 
 ### Quirks
 
 Several quirks that I have noticed with my VS Code configuration:
 
-- Undo and redo behavior is different in Vim and VS Code. Thus saving a file, making a change, then using ++u++ to undo will not bring the file back to its saved state
+-   Undo and redo behavior is different in Vim and VS Code. Thus saving a file, making a change, then using ++u++ to undo will not bring the file back to its saved state
     - Workarounds: enable auto-saving or map ++u++ and ++ctrl+r++ to the VS Code implementation of undo and redo
-- "Quick Fix" on Windows and Linux (++ctrl+comma++) is overridden by my toggle semicolon extension
+-   "Quick Fix" on Windows and Linux (++ctrl+comma++) is overridden by my toggle semicolon extension
 
 ### Software Infrastructure
 

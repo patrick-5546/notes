@@ -14,6 +14,7 @@ Windows and Linux excel at different things:
 I use each OS to their advantage by running Windows on my personal device and using WSL to get a Linux environment on it.
 
 ??? info "WSL vs dual-boot"
+
     Dual-booting Windows and Linux is another way of running both OS's on a device, but WSL offers very similar performance in the majority of
     tasks while being much more convenient: WSL distributions can be started in a matter of seconds and can be used
     simultaneously with Windows apps. Especially with WSL adding the support for Linux GUI apps in Windows 11, there are a
@@ -25,14 +26,14 @@ Every switch between using the mouse and keyboard takes time and energy, both of
 
 - Vim commands. See the [IDE page](./ide.md#vim-keybindings) to learn more.
 - Keyboard shortcuts in Windows as much as possible.
-See the [Windows Keyboard Shortcuts page](../reference/shortcuts.md) for a list of the shortcuts I frequently use.
+  See the [Windows Keyboard Shortcuts page](../reference/shortcuts.md) for a list of the shortcuts I frequently use.
 
 ### Same Experience Across Computers and Programs
 
 To have the same experience on all the computers I use (personal, work, school, homelab), I:
 
-1. Created a [dotfiles repository](https://github.com/patrick-5546/dotfiles) that contains my dotfiles and an installation script
-2. Standardized keyboard shortcuts across programs
+1.  Created a [dotfiles repository](https://github.com/patrick-5546/dotfiles) that contains my dotfiles and an installation script
+2.  Standardized keyboard shortcuts across programs
     - Largely based on my Vim and Microsoft Edge keyboard shortcuts
-3. Standardized CLI configuration across shells
-4. Wrote these notes so that I remember how everything works
+3.  Standardized CLI configuration across shells
+4.  Wrote these notes so that I remember how everything works

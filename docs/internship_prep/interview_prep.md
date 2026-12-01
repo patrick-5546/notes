@@ -1,6 +1,7 @@
 # General Interview Preparation
 
 !!! quote ""
+
     Prepare as much beforehand, as the time between being selected and the interview date could be less than a week
 
 ## Before being selected
@@ -13,25 +14,26 @@ This is helpful when explaining technical details during an interview
 
 Next, prepare for common interview questions related to your experiences:
 
-- **Describe a time when you had a conflict when working on a team, and how you resolved it**
+-   **Describe a time when you had a conflict when working on a team, and how you resolved it**
     - I have been asked this many, many times
-- Tell me about yourself
+-   Tell me about yourself
     - Come up with a couple responses for different types of jobs
-- Describe a problem that you solved
-- Describe your process for debugging code
-- Describe a leadership experience
+-   Describe a problem that you solved
+-   Describe your process for debugging code
+-   Describe a leadership experience
 
 Good topics to practice talking about include:
 
-- Collaborating with colleagues to find the best possible solution
+-   Collaborating with colleagues to find the best possible solution
     - Receptive to feedback and varying perspectives
     - Each person has different strengths
-- Bottom up approach - reusability, test each small part
-- Besides performance, consider reliability, sustainable, and reparability
+-   Bottom up approach - reusability, test each small part
+-   Besides performance, consider reliability, sustainable, and reparability
 
 ### Prepare for open-ended technical questions
 
 !!! quote ""
+
     It is more important to be able to clearly explain your ongoing thought process than to solve the problem
 
 [Video on technical interview preparation by Microsoft](https://www.youtube.com/watch?v=8Myx-vy0csM)
@@ -52,12 +54,12 @@ Task
 
 Action
 
-- Demonstrate logical thinking
+-   Demonstrate logical thinking
     - Give initial thoughts, broad overview
     - Subdivide into different parts
-- Devise initial solution
-- Walkthrough with a simple example to verify correctness
-- Think about potential optimizations
+-   Devise initial solution
+-   Walkthrough with a simple example to verify correctness
+-   Think about potential optimizations
 
 Results
 
@@ -66,13 +68,13 @@ Results
 
 ### Gain interview experience
 
-- Any interview practice is good practice
+-   Any interview practice is good practice
     - Apply to as many positions as possible
     - Talk with professors about research opportunities
     - Make an appointment with your co-op advisor
     - Ask a friend
-- Explain technical experiences so that even people not in the industry can follow
-- Practice on-the-spot thinking; connect your answers with relevant experiences
+-   Explain technical experiences so that even people not in the industry can follow
+-   Practice on-the-spot thinking; connect your answers with relevant experiences
 
 ## After being selected
 
@@ -82,9 +84,9 @@ Be able to explain them in your own words and relate to your past experiences.
 
 ### Prepare for position-specific questions
 
-- Why do you want to work for the company/team/position?
+-   Why do you want to work for the company/team/position?
     - Research reputation, work culture, products/services, etc.
-- Prepare questions for your interviewer intended to
+-   Prepare questions for your interviewer intended to
     - Help decide if the position is right for you
     - Demonstrate your enthusiasm and passion for the company/position and its products
 
@@ -92,12 +94,12 @@ Be able to explain them in your own words and relate to your past experiences.
 
 Places where you can find past/common interview questions include:
 
-- Past or current employees and interns
-- Glassdoor
-- Reddit
-- LeetCode
-- Cracking the Coding Interview
-- My hardware and software Reference and Questions pages briefly go over the content covered and questions asked in my past interviews
+-   Past or current employees and interns
+-   Glassdoor
+-   Reddit
+-   LeetCode
+-   Cracking the Coding Interview
+-   My hardware and software Reference and Questions pages briefly go over the content covered and questions asked in my past interviews
     - They are intended as a way to review and gauge your knowledge rather than to learn new topics
 
 ## After the interview
