@@ -18,8 +18,8 @@ exclude-newer = "7 days"
 flavor = "mkdocs"
 # Code blocks without a language, such as shell commands.
 disable = ["MD040"]
-# The license's legal text, and the issue template's bold prompts and blank lines to fill in.
-exclude = ["LICENSE.md", ".github/ISSUE_TEMPLATE"]
+# The issue template's bold prompts, and its blank lines to fill in.
+exclude = [".github/ISSUE_TEMPLATE"]
 
 [tool.rumdl.MD004]
 style = "dash"

@@ -87,7 +87,3 @@ Changes reach main through pull requests, which a ruleset lets merge only once t
 and every conversation is resolved; `gh pr merge --auto --squash` merges one as soon as they are.
 Pull requests are squash-merged, and labelled `new`, `update`, or `infrastructure` for the release notes.
 Commit subjects are imperative, without a final period, such as "Add a page about Docker".
-
-## License
-
-[CC0 1.0 Universal](LICENSE.md)
