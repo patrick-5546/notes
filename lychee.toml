@@ -1,5 +1,5 @@
-# lychee checks the links to other sites; `zensical build` checks the site's own links and anchors.
-scheme = ["https", "http"]
+# lychee checks the links to other sites, and to files, such as the README's; `zensical build` also
+# checks the site's own links, and their anchors.
 
 # Sites that refuse automated requests, answering with an error for pages that exist.
 exclude = [
@@ -8,6 +8,11 @@ exclude = [
     # 403 behind Cloudflare's bot protection
     "^https://stackoverflow\\.com/",
 ]
+
+# github.com answers a burst of requests with 503s, so lychee sends each site at most two at a time,
+# half a second apart.
+host_concurrency = 2
+host_request_interval = "500ms"
 
 # Reuse results for a day, when checking again locally.
 cache = true
