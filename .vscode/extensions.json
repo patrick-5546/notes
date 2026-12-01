@@ -2,14 +2,10 @@
   "recommendations": [
     "editorconfig.editorconfig",
     "github.vscode-github-actions",
-    "redhat.vscode-yaml",
     "rvben.rumdl",
-    "tamasfe.even-better-toml",
     "tekumara.typos-vscode",
+    // TOML support, which VS Code lacks, and which Zensical Studio needs for zensical.toml.
+    "tombi-toml.tombi",
     "zensical.zensical-studio"
-  ],
-  "unwantedRecommendations": [
-    // rumdl and Zensical Studio lint the Markdown, understanding Python Markdown's extensions.
-    "davidanson.vscode-markdownlint"
   ]
 }

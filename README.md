@@ -51,23 +51,9 @@ for example, `GH_TOKEN=$(gh auth token) make lint`.
 
 ## Editors
 
-### Neovim
-
-My [Neovim configuration](https://github.com/patrick-5546/dotfiles/tree/main/dot_config/nvim) lints and formats
-the Markdown with rumdl, which reads the settings in `pyproject.toml`.
-Run `make serve` in another terminal to preview the site.
-
-### VS Code
-
-Opening the repository recommends the extensions in `.vscode/extensions.json`:
-
-- [Zensical Studio](https://zensical.org/studio/) previews the pages, completes links, anchors, snippets, and icons,
-  and reports problems such as broken links as you write; `zensical-studio.toml` configures its linter.
-  It reads the icons from Zensical in `.venv/`, so run `uv sync` first.
-- rumdl lints and formats the other Markdown files, such as this one. Zensical Studio handles the pages in `docs/`.
-- typos checks the spelling.
-
-**Terminal > Run Task** runs the tasks, and **Build** is the default build task.
+Opening the repository in VS Code recommends [Zensical Studio](https://zensical.org/studio/), with the other extensions
+in `.vscode/extensions.json`. Studio previews the pages, completes links, anchors, snippets, and icons,
+and lints and formats the pages as you write. It reads the icons from Zensical in `.venv/`, so run `uv sync` first.
 
 ## Updating Dependencies
 
