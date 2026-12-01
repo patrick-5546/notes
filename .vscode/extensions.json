@@ -1,8 +1,15 @@
 {
-    "recommendations": [
-        "davidanson.vscode-markdownlint",
-        "ms-python.python",
-        "redhat.vscode-yaml",
-        "streetsidesoftware.code-spell-checker"
-    ]
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "github.vscode-github-actions",
+    "redhat.vscode-yaml",
+    "rvben.rumdl",
+    "tamasfe.even-better-toml",
+    "tekumara.typos-vscode",
+    "zensical.zensical-studio"
+  ],
+  "unwantedRecommendations": [
+    // rumdl and Zensical Studio lint the Markdown, understanding Python Markdown's extensions.
+    "davidanson.vscode-markdownlint"
+  ]
 }

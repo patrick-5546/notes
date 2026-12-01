@@ -26,6 +26,7 @@ and it is where the team now develops new features, so I moved the site to it.
 | `includes/abbreviations.md` | The glossary, which every page gets |
 | `zensical.toml` | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
 | `pyproject.toml`, `uv.lock` | Zensical and the linters, with their locked versions, and the linters' settings |
+| `zensical-studio.toml` | Zensical Studio's lint rules |
 | `lychee.toml` | The settings for checking the links to other sites |
 | `Makefile` | The tasks for previewing, building, and checking the site |
 
