@@ -31,7 +31,4 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       # uv installs the lychee that uv.lock pins, which reads lychee.toml.
       - name: Check links
-        env:
-          # Raises lychee's rate limit for github.com links.
-          GITHUB_TOKEN: ${{ github.token }}
         run: make links

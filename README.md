@@ -34,8 +34,7 @@ On Windows, run the tasks in WSL.
 | `make links` | Check the links to other sites with [lychee](https://lychee.cli.rs/), which uv installs the first time |
 | `make clean` | Remove the built site and the build caches |
 
-`make help` lists the tasks. zizmor runs its online audits when `GH_TOKEN` is set,
-and lychee gets a higher rate limit for github.com links when `GITHUB_TOKEN` is:
+`make help` lists the tasks. zizmor runs its online audits when `GH_TOKEN` is set:
 for example, `GH_TOKEN=$(gh auth token) make lint`.
 
 ## Writing Notes
@@ -58,7 +57,8 @@ and lints and formats the pages as you write. It reads the icons from Zensical i
 
 - The [CI workflow](.github/workflows/ci.yml) runs `make lint` and `make build` on every push and pull request.
 - The [Links workflow](.github/workflows/links.yml) runs `make links` every Saturday, on demand,
-  and on pull requests that change it or `lychee.toml`, which excludes the sites that refuse automated requests.
+  and on pull requests that change it or `lychee.toml`.
+  Only dead links fail it, not sites that refuse or rate-limit automated requests.
 - The [Deploy workflow](.github/workflows/deploy.yml) publishes the site, as the
   [Zensical page](https://patrick-5546.github.io/notes/reference/zensical/#building-and-deploying) explains.
 

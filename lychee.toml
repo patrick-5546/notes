@@ -1,16 +1,15 @@
 # lychee checks the links to other sites, and to files, such as the README's; `zensical build` also
 # checks the site's own links, and their anchors.
 
-# Sites that refuse automated requests, answering with an error for pages that exist.
-exclude = [
-    # 999 for every profile
-    "^https://www\\.linkedin\\.com/",
-    # 403 behind Cloudflare's bot protection
-    "^https://stackoverflow\\.com/",
-]
+# Only dead links fail the check. Some sites refuse requests from GitHub's runners with 403, and
+# github.com rate-limits them with 429 or 503.
+accept = ["200..=299", "403", "429", "503"]
 
-# github.com answers a burst of requests with 503s, so lychee sends each site at most two at a time,
-# half a second apart.
+# LinkedIn answers 999 for every profile.
+exclude = ["^https://www\\.linkedin\\.com/"]
+
+# github.com answers a burst of requests with 503s, which leaves those pages unchecked, so lychee
+# sends each site at most two requests at a time, half a second apart.
 host_concurrency = 2
 host_request_interval = "500ms"
 
