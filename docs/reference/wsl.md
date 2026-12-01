@@ -54,5 +54,3 @@
 - [Export and import WSL distributions](https://winaero.com/export-import-wsl-linux-distro-windows-10/)
 - [Change default user in WSL 2](https://github.com/microsoft/WSL/issues/4276#issuecomment-553367389)
 - [Get started using Git on WSL](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
-
---8<-- "includes/abbreviations.md"

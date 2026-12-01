@@ -10,5 +10,3 @@ Some of my favorite Windows GUI applications include:
 - [OneNote](https://www.microsoft.com/en-ca/microsoft-365/onenote/digital-note-taking-app): note taking, whether typed, handwritten, or annotated
 - [VLC](https://www.videolan.org/): video player with powerful features that can play any type of video
 - [WizTree](https://diskanalyzer.com/): quick and visual disk space analyzer
-
---8<-- "includes/abbreviations.md"

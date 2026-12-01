@@ -17,5 +17,3 @@ I primarily use it to install software using [WinGet](https://github.com/microso
 The CLI of WinGet is pretty complex, so I find UniGetUI useful for managing it in an intuitive way.
 
 The complete list of apps I install using UniGetUI can be found [here](https://github.com/patrick-5546/dotfiles/tree/main/reference_dotfiles/wingetui).
-
---8<-- "includes/abbreviations.md"

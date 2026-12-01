@@ -40,5 +40,3 @@ Similar or even identical questions can be found on LeetCode.
     - Performance advantage of Numpy
 - C/C++ questions
     - See [Top Embedded C Interview Questions](https://www.interviewbit.com/embedded-c-interview-questions/)
-
---8<-- "includes/abbreviations.md"

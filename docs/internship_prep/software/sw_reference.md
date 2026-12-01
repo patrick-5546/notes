@@ -196,5 +196,3 @@ Be able to explain concepts in your own words and give examples of you applying 
 - Corner cases
 - Root-cause analysis
 - Parts of a good bug report
-
---8<-- "includes/abbreviations.md"

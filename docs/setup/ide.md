@@ -109,5 +109,3 @@ wrap up your VS Code configuration with your dependencies in a [Docker](https://
 These files are stored in the `.devcontainer/` directory.
 
 Example dev container: [UBCSailbot/sailbot_workspace/.devcontainer](https://github.com/UBCSailbot/sailbot_workspace/tree/main/.devcontainer).
-
---8<-- "includes/abbreviations.md"

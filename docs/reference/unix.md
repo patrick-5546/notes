@@ -57,7 +57,6 @@ Read contents of a file or command output quickly and without filling up termina
 | Command | Description |
 | ------- | ----------- |
 | `less <filename>` | Read the contents of a file |
-<!-- markdownlint-disable-next-line MD033 -->
 | `<command> | less` | Read the standard output (what would be printed to the terminal) of `<command>` |
 
 ??? info "Commands inside less"
@@ -123,5 +122,3 @@ Resources:
 
 - [Linuxize shebang guide](https://linuxize.com/post/bash-shebang/) - run script without having to specify the interpreter
 - [Linuxize add to the PATH environment variable](https://linuxize.com/post/how-to-add-directory-to-path-in-linux/)
-
---8<-- "includes/abbreviations.md"

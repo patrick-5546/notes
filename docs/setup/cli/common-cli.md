@@ -77,5 +77,3 @@ that can be used to view files and interactively navigate to directories.
 
 [Zoxide](https://github.com/ajeetdsouza/zoxide) is an alternative to `cd` that can jump to frequently directories
 with just a few letters instead of their entire path.
-
---8<-- "includes/abbreviations.md"

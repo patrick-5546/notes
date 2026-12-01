@@ -276,8 +276,10 @@ Multiplication is a complex operation: avoid if possible
 Let $B,B_H,B_L$ be defined a similar matter. Therefore,
 
     $$
-    \displaylines{A = A_{2N-1}A_{2N-2}...A_0 = A_H \times 2^N + A_L \\
-                  B = B_{2N-1}B_{2N-2}...B_0 = B_H \times 2^N + B_L}
+    \begin{gathered}
+    A = A_{2N-1}A_{2N-2}...A_0 = A_H \times 2^N + A_L \\
+    B = B_{2N-1}B_{2N-2}...B_0 = B_H \times 2^N + B_L
+    \end{gathered}
     $$
 
     - $2^N$ shifts left by N bits
@@ -367,5 +369,3 @@ Example: write $-58.25_{10}$ in 32-bit floating point
     - Structural: describe how it is built from simpler modules (instantiates other modules)
 - Unlike regular Verilog, SystemVerilog supports OOP and generate statements
     - Generate statements are for readability; they don’t change hardware implementation
-
---8<-- "includes/abbreviations.md"
