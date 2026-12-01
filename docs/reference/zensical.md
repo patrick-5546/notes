@@ -132,15 +132,9 @@ See [diagrams](https://zensical.org/docs/authoring/diagrams/) and [formatting](h
 ## Tooling
 
 [uv](https://docs.astral.sh/uv/) installs the Python version in `.python-version`, Zensical, and the linters,
-with the versions locked in `uv.lock`. The Makefile runs each tool through `uv run`:
-
-| Task | Description |
-| ---- | ----------- |
-| `make serve` | Preview the site at `http://localhost:8000`, with drafts, rebuilding it as pages change |
-| `make build` | Build the site into `site/`, failing on a broken link or anchor |
-| `make lint` | Check the Markdown, the spelling, and the GitHub workflows |
-| `make format` | Fix what rumdl can in the Markdown |
-| `make links` | Check the links to other sites |
+with the versions locked in `uv.lock`. The Makefile runs each tool through `uv run`.
+The [README](https://github.com/patrick-5546/notes) lists its tasks and the editor setup,
+and explains how the dependencies are updated.
 
 - [rumdl](https://rumdl.dev/flavors/mkdocs/) lints and formats the Markdown. Its `mkdocs` flavor understands
     Python Markdown's extensions, such as admonitions, content tabs, and snippets.
@@ -148,11 +142,6 @@ with the versions locked in `uv.lock`. The Makefile runs each tool through `uv r
 - [actionlint](https://github.com/rhysd/actionlint) checks the workflows for mistakes,
     and [zizmor](https://docs.zizmor.sh/audits/) for security problems.
 - Each build checks the site's own links and anchors, and [lychee](https://lychee.cli.rs/) checks the links to other sites.
-
-Dependabot proposes weekly updates for the Python packages and the workflows' actions.
-It waits a week before adopting a release, as
-[`exclude-newer`](https://docs.astral.sh/uv/reference/settings/#exclude-newer) in `pyproject.toml` does for uv:
-most compromised releases are found and pulled within days.
 
 ??? quote "Makefile for this project"
 
@@ -192,22 +181,6 @@ Sites that refuse automated requests are excluded in `lychee.toml`.
 
 - [Schedule workflow runs](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule)
 - [Publish to GitHub Pages with a custom workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
-
-## Editors
-
-### VS Code
-
-[Zensical Studio](https://zensical.org/studio/) understands Python Markdown and this site's configuration.
-It previews pages, completes links, anchors, snippets, and icons, and reports broken links and other problems as I write.
-`zensical-studio.toml` turns on its linter.
-VS Code recommends Zensical Studio and the rumdl and typos extensions when I open the repository,
-and runs the Makefile's tasks from **Terminal > Run Task**.
-
-### Neovim
-
-My [Neovim configuration](https://github.com/patrick-5546/dotfiles/tree/main/dot_config/nvim) lints and formats Markdown
-with rumdl, which reads this repository's settings from `pyproject.toml`.
-I run `make serve` in another terminal to preview the site.
 
 ## Example Sites
 
