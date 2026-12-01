@@ -120,10 +120,11 @@ WSL is a term in the glossary.
 
 ``` mermaid
 graph LR
-    A[Push to main] --> B[Lint]
+    A[Pull request] --> B[Lint]
     A --> C[Build]
-    B --> D[Deploy to GitHub Pages]
+    B --> D[Merge to main]
     C --> D
+    D --> E[Deploy to GitHub Pages]
 ```
 
 ==Highlighted==, ^^inserted^^, and ~~deleted~~ text; H~2~O and 2^10^.
@@ -151,19 +152,31 @@ and explains how the dependencies are updated.
 
 ## CI / CD Using GitHub Actions
 
-### Deploy
+### Lint and Build
 
 The CI workflow runs on every push and pull request to the main branch.
 It lints the site and builds it, checking out the whole Git history for the pages' revision dates.
-On a push to the main branch, it then deploys the site to GitHub Pages.
-
-The actions are pinned to commit SHAs, each job only gets the permissions it needs,
-and the checkouts don't keep Git credentials: practices that zizmor checks for.
+The build is the check for broken links and anchors, and missing snippets.
+A ruleset only lets a pull request merge into the main branch once both jobs pass.
 
 ??? quote "CI workflow for this project"
 
     ``` yaml title=".github/workflows/ci.yml" linenums="1"
     --8<-- ".github/workflows/ci.yml"
+    ```
+
+### Deploy
+
+The Deploy workflow builds the site again on every push to the main branch, and on demand,
+then deploys it to GitHub Pages. Only its deploy job can publish the site.
+
+The actions are pinned to commit SHAs, each job only gets the permissions it needs,
+and the checkouts don't keep Git credentials: practices that zizmor checks for.
+
+??? quote "Deploy workflow for this project"
+
+    ``` yaml title=".github/workflows/deploy.yml" linenums="1"
+    --8<-- ".github/workflows/deploy.yml"
     ```
 
 ### Check Links
