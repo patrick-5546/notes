@@ -1,0 +1,63 @@
+[project]
+name = "notes"
+version = "0.1.0"
+description = "My notes on various programming-related topics"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "zensical>=0.1.3",
+]
+
+[tool.uv]
+package = false
+# Lock only releases at least a week old, as Dependabot's cooldown waits for: most compromised
+# releases are found and pulled within days.
+exclude-newer = "7 days"
+
+[tool.rumdl]
+# Recognize Python Markdown and its extensions, such as admonitions, content tabs and snippets.
+flavor = "mkdocs"
+# Code blocks without a language, such as shell commands.
+disable = ["MD040"]
+# The license's legal text, and the issue template's bold prompts and blank lines to fill in.
+exclude = ["LICENSE.md", ".github/ISSUE_TEMPLATE"]
+
+[tool.rumdl.MD004]
+style = "dash"
+
+[tool.rumdl.MD007]
+# Python Markdown nests lists, and content in admonitions and tabs, by four spaces.
+indent = 4
+style = "fixed"
+
+[tool.rumdl.MD013]
+line-length = 180
+# Table rows cannot wrap.
+tables = false
+
+[tool.rumdl.MD033]
+allowed-elements = ["figure", "figcaption"]
+
+[tool.rumdl.MD035]
+style = "---"
+
+[tool.rumdl.MD076]
+# A list item's admonition or table needs a blank line before it, which leaves the list's other
+# items tight.
+allow-loose-continuation = true
+
+[tool.typos.files]
+# The lockfile's hashes.
+extend-exclude = ["uv.lock"]
+
+[tool.typos.default.extend-words]
+# NeetCode, a coding interview resource.
+Neet = "Neet"
+
+[dependency-groups]
+dev = [
+    "actionlint-py>=1.7.12.25",
+    "rumdl>=0.3.5",
+    "shellcheck-py>=0.11.0.1",
+    "typos>=1.52.2",
+    "zizmor>=1.33.1",
+]
