@@ -33,7 +33,7 @@ Similar or even identical questions can be found on LeetCode.
 - Alphabetically sort a string
 - Check, set, clear, and toggle a bit
 - Polymorphism
-    - See [40+ OOPs Interview Questions and Answers](https://www.interviewbit.com/oops-interview-questions/)
+    - See [40+ OOPs Interview Questions and Answers](https://web.archive.org/web/20241201171115/https://www.interviewbit.com/oops-interview-questions/)
 - Python questions
     - Datatypes
     - List vs array

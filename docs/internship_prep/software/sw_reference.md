@@ -145,7 +145,7 @@ Definitions:
 
 - $P$: all decision problems that can be solved in polynomial time
 - $NP$: all decision problems for which the instances where the answer is "yes" have proofs that can be verified in
-  [nondeterministic] polynomial time
+  \[nondeterministic\] polynomial time
     - Has an efficient verifier, but **may not** have an efficient solver
 - NP-complete: all problems in $NP$ which can be reduced to any other $NP$ problem in polynomial time
     - Has an efficient verifier, but **does not** have an efficient solver
