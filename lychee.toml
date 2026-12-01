@@ -1,0 +1,14 @@
+# lychee checks the links to other sites; `zensical build` checks the site's own links and anchors.
+scheme = ["https", "http"]
+
+# Sites that refuse automated requests, answering with an error for pages that exist.
+exclude = [
+    # 999 for every profile
+    "^https://www\\.linkedin\\.com/",
+    # 403 behind Cloudflare's bot protection
+    "^https://stackoverflow\\.com/",
+]
+
+# Reuse results for a day, when checking again locally.
+cache = true
+max_cache_age = "1d"
