@@ -24,4 +24,4 @@ Configuration file: [`.tmux.conf`](https://github.com/patrick-5546/dotfiles/blob
 Resources:
 
 - [Useful Tmux Configuration Examples](https://web.archive.org/web/20240621183314/https://dev.to/iggredible/useful-tmux-configuration-examples-k3g)
-- [A Guide to Customizing your tmux.conf](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/)
+- [A Guide to Customizing your tmux.conf](https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/)

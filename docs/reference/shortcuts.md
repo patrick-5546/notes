@@ -87,6 +87,6 @@ My Windows Terminal Shortcuts can be found in the [Terminal page](../setup/termi
 
 ## Resources
 
-- [Keyboard shortcuts in Windows](https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec)
-- [Keyboard shortcuts in Microsoft Edge](https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad)
-- [Keyboard shortcuts in OneNote](https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-onenote-44b8b3f4-c274-4bcc-a089-e80fdcc87950)
+- [Keyboard shortcuts in Windows](https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows)
+- [Keyboard shortcuts in Microsoft Edge](https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge)
+- [Keyboard shortcuts in OneNote](https://support.microsoft.com/en-us/accessibility/onenote/keyboard-shortcuts-in-onenote)

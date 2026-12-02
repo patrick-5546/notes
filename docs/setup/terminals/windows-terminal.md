@@ -58,7 +58,7 @@ I also removed some default shortcuts:
 
 - [Complete Nerd Fonts Release](https://github.com/ryanoasis/nerd-fonts/releases/tag/v2.1.0)
 - [Windows Terminal Color Schemes](https://www.thomasmaurer.ch/2020/06/my-windows-terminal-color-schemes/)
-- [Windows Terminal Documentation](https://docs.microsoft.com/en-us/windows/terminal/)
+- [Windows Terminal Documentation](https://learn.microsoft.com/en-us/windows/terminal/)
 - [Windows Terminal 2.0 Roadmap](https://github.com/microsoft/terminal/blob/main/doc/terminal-v2-roadmap.md)
-- [Windows Terminal specify a starting directory for a SSH profile](https://docs.microsoft.com/en-us/windows/terminal/tutorials/ssh#specify-starting-directory)
-- [Windows Terminal open tab/pane in the current directory](https://docs.microsoft.com/en-us/windows/terminal/tutorials/new-tab-same-directory)
+- [Windows Terminal specify a starting directory for a SSH profile](https://learn.microsoft.com/en-us/windows/terminal/tutorials/ssh#specify-starting-directory)
+- [Windows Terminal open tab/pane in the current directory](https://learn.microsoft.com/en-us/windows/terminal/tutorials/new-tab-same-directory)

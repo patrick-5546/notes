@@ -12,7 +12,7 @@ This module brings the Unix CLI experience to PowerShell. I use it to add Vi mod
 
 ## Software
 
-[UniGetUI](https://github.com/marticliment/UniGetUI) is a GUI for Windows package managers.
+[UniGetUI](https://github.com/Devolutions/UniGetUI) is a GUI for Windows package managers.
 I primarily use it to install software using [WinGet](https://github.com/microsoft/winget-cli), the official Windows package manager.
 The CLI of WinGet is pretty complex, so I find UniGetUI useful for managing it in an intuitive way.
 

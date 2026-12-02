@@ -59,7 +59,7 @@ I use VS Code's built-in Settings Sync to sync my configuration, but have copied
 
 Resources:
 
-- [VS Code user interface](https://code.visualstudio.com/docs/getstarted/userinterface)
+- [VS Code user interface](https://code.visualstudio.com/docs/editing/getting-started/userinterface)
 
 ### Extensions
 
@@ -92,11 +92,11 @@ VS Code has some amazing features that can be used to customize and automate you
 
 #### Workspace Settings
 
-[Workspace settings](https://code.visualstudio.com/docs/getstarted/settings#_workspace-settings)
+[Workspace settings](https://code.visualstudio.com/docs/configure/settings#_workspace-settings)
 customize the VS Code configurations of everyone who opens the workspace in VS Code.
-Besides the settings.json file, you can add [launch configurations](https://code.visualstudio.com/docs/editor/debugging#_launch-configurations),
-[recommended extensions](https://code.visualstudio.com/docs/editor/extension-marketplace#_workspace-recommended-extensions),
-[tasks](https://code.visualstudio.com/docs/editor/tasks), and much more.
+Besides the settings.json file, you can add [launch configurations](https://code.visualstudio.com/docs/debugtest/debugging-configuration#_launch-configurations),
+[recommended extensions](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions),
+[tasks](https://code.visualstudio.com/docs/debugtest/tasks), and much more.
 These files are stored in the `.vscode/` directory. Workspace settings override user settings.
 
 Example workspace settings: [UBCSailbot/docs/.vscode](https://github.com/UBCSailbot/docs/tree/main/.vscode),
@@ -104,8 +104,8 @@ Example workspace settings: [UBCSailbot/docs/.vscode](https://github.com/UBCSail
 
 #### Dev Container
 
-[Dev container](https://code.visualstudio.com/docs/remote/containers)
-wrap up your VS Code configuration with your dependencies in a [Docker](https://docs.docker.com/get-started/overview/) container.
+[Dev container](https://code.visualstudio.com/docs/devcontainers/containers)
+wrap up your VS Code configuration with your dependencies in a [Docker](https://docs.docker.com/learn/content/what-is-a-container/) container.
 These files are stored in the `.devcontainer/` directory.
 
 Example dev container: [UBCSailbot/sailbot_workspace/.devcontainer](https://github.com/UBCSailbot/sailbot_workspace/tree/main/.devcontainer).

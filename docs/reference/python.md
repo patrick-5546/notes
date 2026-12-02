@@ -9,7 +9,7 @@
 ## Imports
 
 - [Recap on imports, absolute vs relative imports](https://realpython.com/absolute-vs-relative-python-imports/)
-- [Python 2 vs 3 imports](https://stackoverflow.com/a/12173406)
+- [Python 2 vs 3 imports](https://stackoverflow.com/questions/12172791/changes-in-import-statement-python3/12173406#12173406)
 
 ## Pip
 
@@ -39,7 +39,7 @@ Easily switch between multiple versions of Python.
 - Built-in library for command-line parsing: [argparse tutorial](https://docs.python.org/3/howto/argparse.html)
 - Built-in library for logging: [logging tutorial](https://docs.python.org/3/howto/logging.html#logging-basic-tutorial)
 - Testing framework: [PyTest tutorial](https://www.guru99.com/pytest-tutorial.html)
-- [Built-in exceptions](https://docs.python.org/3/library/exceptions.html)
+- [Built-in exceptions](https://docs.python.org/3/builtins/exceptions.html)
 - [Regular expressions tutorial](https://docs.python.org/3/howto/regex.html)
 - [Top data science libraries](https://www.simplilearn.com/top-python-libraries-for-data-science-article)
 

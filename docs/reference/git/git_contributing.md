@@ -1,6 +1,6 @@
 # :material-rocket-launch: Contributing to a Git Repository
 
-For a walkthrough of the contribution process, read [First Contributions](https://github.com/firstcontributions/first-contributions/blob/master/README.md).
+For a walkthrough of the contribution process, read [First Contributions](https://github.com/firstcontributions/first-contributions/blob/main/README.md).
 
 !!! note "Comments on the First Contributions walkthrough"
     - If you have access to the repository, there is no need to fork it; clone and work on the repository itself
@@ -33,7 +33,7 @@ Compared to committing directly to the main branch, pull requests can be used to
 Creating a pull request:
 
 - Describe changes, expected behavior, and how to verify
-- Link pull request to the issue it resolves: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
+- Link pull request to the issue it resolves: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 - Can create as a draft if incomplete, which disables merging
     - New commits to the branch will be automatically added to the pull request
 - Add reviewers to test the pull request
@@ -47,7 +47,7 @@ or "Rebase and Merge" for hotfixes and one off commits
 git pull --rebase
 ```
 
-- [Why use `--rebase`?](https://stackoverflow.com/a/4675513)
+- [Why use `--rebase`?](https://stackoverflow.com/questions/2472254/when-should-i-use-git-pull-rebase/4675513#4675513)
 - Make `git pull` rebase by default with `git config --global pull.rebase true`
 
 ``` title="Update current local branch with commits in the main local branch"
@@ -66,7 +66,7 @@ git remote prune origin
 ## GitHub-specific best practices
 
 - Labels: [GitHub labels best practices](https://medium.com/@dave_lunny/sane-github-labels-c5d2e6004b63)
-- Milestones and projects: [Milestones vs. projects](https://stackoverflow.com/a/39701381)
+- Milestones and projects: [Milestones vs. projects](https://stackoverflow.com/questions/39591795/what-is-the-difference-relationship-between-github-projects-and-milestones/39701381#39701381)
 - Releases: [Releasing Projects on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
 - Discussions: gather feedback and ideas from non-code collaborators
     - [Best practices for community conversations](https://docs.github.com/en/discussions/guides/best-practices-for-community-conversations-on-github)
@@ -74,9 +74,9 @@ git remote prune origin
     - [Actions documentation](https://docs.github.com/en/actions)
     - [GitHub Marketplace - Actions](https://github.com/marketplace?type=actions)
     - [Explanation of this project's workflows](https://github.com/patrick-5546/notes#ci)
-    - [Encrypted secrets documentation](https://docs.github.com/en/actions/security-guides/encrypted-secrets)
+    - [Encrypted secrets documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
 - Wiki: host very basic documentation,
-[GitHub Flavored Markdown](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) only
+[GitHub Flavored Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) only
     - [Advanced Formatting in GitHub Markdown](https://gist.github.com/apaskulin/1ad686e42c7165cb9c22f9fe1e389558)
-    - [Render a code snippet in an issue](https://docs.github.com/en/github/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet#linking-to-code)
+    - [Render a code snippet in an issue](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet#linking-to-code)
 - [Choosing the right open source license](https://choosealicense.com/)
