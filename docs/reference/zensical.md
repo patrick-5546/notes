@@ -50,8 +50,6 @@ nav = [
 
 Zensical has its own implementations of popular MkDocs plugins, so they need no installation:
 
-- [git-revision-date-localized](https://zensical.org/docs/compatibility/mkdocs/plugins/#git-revision-date-localized):
-    the date of each page's last change, from its Git history
 - [social](https://zensical.org/docs/compatibility/mkdocs/plugins/#social): a card for each page, shown when a link to it is shared
 - [glightbox](https://zensical.org/docs/compatibility/mkdocs/plugins/#glightbox): opens images in a lightbox
 - [llmstxt](https://zensical.org/docs/compatibility/mkdocs/plugins/#llmstxt): `llms.txt` and `llms-full.txt` for language models
@@ -133,7 +131,7 @@ See [diagrams](https://zensical.org/docs/authoring/diagrams/) and [formatting](h
 ## Building and Deploying
 
 Every push and pull request builds the site in strict mode, which fails on a broken link or anchor,
-or a missing snippet. Each build checks out the whole Git history, which the pages' revision dates come from.
+or a missing snippet.
 The Deploy workflow builds the site again on every push to the main branch, and on demand,
 then deploys it to GitHub Pages. Only its deploy job can publish the site.
 

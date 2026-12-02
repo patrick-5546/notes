@@ -13,7 +13,7 @@ Guide: [Setup SSH keys](https://linuxize.com/post/how-to-set-up-ssh-keys-on-ubun
 ## Other Resources
 
 - [`ssh` command guide](https://linuxize.com/post/ssh-command-in-linux/)
-- [Specify the starting directory for a SSH session](https://docs.microsoft.com/en-us/windows/terminal/tutorials/ssh#specify-starting-directory)
+- [Specify the starting directory for a SSH session](https://learn.microsoft.com/en-us/windows/terminal/tutorials/ssh#specify-starting-directory)
 - [Setup SSH keys on Synology DSM 6](https://stamler.ca/enable-passwordless-ssh-on-synology-dsm6/)
 
     ??? note "Notes on the Synology guide"

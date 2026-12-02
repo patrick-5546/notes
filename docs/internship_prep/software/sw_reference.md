@@ -14,7 +14,7 @@ Learn/review:
     - Learn/review topics following the [Algorithms Cheatsheet](https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/)
         - Lists topics in priority order
         - For each topic, provides a short summary, explains related implementation techniques, gives related LeetCode problems, and much more
-    - Customize a LeetCode study plan according to your needs using [Grind 75](https://www.techinterviewhandbook.org/grind75)
+    - Customize a LeetCode study plan according to your needs using [Grind 75](https://www.techinterviewhandbook.org/grind75/)
 - [Programiz DSA tutorials](https://www.programiz.com/dsa) is a more comprehensive resource on DSA topics
     - Provides detailed explanations
     - Gives example implementations in multiple popular programming languages
@@ -69,7 +69,7 @@ Comparing two popular sorting algorithms.
 | Dependency of speed on $n$   | Consistent for any $n$                                                                                  | Faster for small $n$, slower for large $n$                                                                           |
 | Preferred for                | Linked lists, because merging can be done in $O(1)$ time and space given reference to the previous node | Arrays, because quicksort requires lots of random access which arrays can do in $O(1)$ since elements are contiguous |
 
-For more, see [GeeksforGeeks quick sort vs merge sort article](https://www.geeksforgeeks.org/quick-sort-vs-merge-sort/).
+For more, see [GeeksforGeeks quick sort vs merge sort article](https://www.geeksforgeeks.org/dsa/quick-sort-vs-merge-sort/).
 
 #### Min and max heaps
 
@@ -155,7 +155,7 @@ Definitions:
       if there is a solution to one NP-hard problem in polynomial time, there is a solution all $NP$ problems in
       polynomial time
 
-For more, see [this StackOverflow answer](https://stackoverflow.com/a/1857342).
+For more, see [this StackOverflow answer](https://stackoverflow.com/questions/1857244/what-are-the-differences-between-np-np-complete-and-np-hard/1857342#1857342).
 
 Proving a problem $P$ is NP-complete:
 

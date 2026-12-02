@@ -143,11 +143,6 @@ icon = "fontawesome/solid/envelope"
 link = "mailto:pcreighton429@gmail.com"
 name = "Email"
 
-[project.plugins.git-revision-date-localized]
-timezone = "America/Vancouver"
-# A page that isn't committed yet shows the build date, instead of failing the strict build.
-strict = false
-
 [project.plugins.social]
 
 [project.plugins.glightbox]

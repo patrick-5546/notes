@@ -132,7 +132,7 @@ Resources:
 
 - [Submodule chapter in the Git book](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 - [Create a submodule that tracks a specific branch](https://stackoverflow.com/questions/9189575/git-submodule-tracking-latest/9189815#9189815)
-- [Properly remove a submodule](https://stackoverflow.com/a/1260982)
+- [Properly remove a submodule](https://stackoverflow.com/questions/1260748/how-do-i-remove-a-submodule/1260982#1260982)
 
 ## Tags
 
