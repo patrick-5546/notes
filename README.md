@@ -27,7 +27,7 @@ On Windows, use WSL.
 | `make lint` | Check the Markdown with rumdl, the spelling with typos, and the GitHub workflows with actionlint and zizmor |
 | `make format` | Fix what rumdl can in the Markdown |
 | `make links` | Check the links to other sites with [lychee](https://lychee.cli.rs/) |
-| `make clean` | Remove the built site and the build caches |
+| `make clean` | Remove the built site and the caches |
 
 `GH_TOKEN=$(gh auth token) make lint` also runs zizmor's online audits.
 
