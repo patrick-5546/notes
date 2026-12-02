@@ -162,6 +162,9 @@ sections."Setup" = ["setup/*.md"]
 sections."Internship Preparation" = ["internship_prep/*.md"]
 sections."Reference" = ["reference/*.md"]
 
+[project.plugins.redirects.redirect_maps]
+"reference/mkdocs.md" = "reference/zensical.md"
+
 [project.markdown_extensions]
 abbr = {}
 admonition = {}
