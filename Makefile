@@ -39,5 +39,5 @@ lint: ## Markdown, spelling and the GitHub workflows
 links: ## Check the links to other sites
 	$(UV_RUN) --group links lychee .
 
-clean: ## Remove the built site and the build caches
-	rm -rf site .cache
+clean: ## Remove the built site and the caches
+	rm -rf site .cache .lycheecache
