@@ -1,5 +1,4 @@
-# Python virtual environment
 .venv/
-
-# Social plugin files
+site/
 .cache/
+.lycheecache

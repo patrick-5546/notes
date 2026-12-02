@@ -38,5 +38,3 @@ The answers to some of these questions can be found in the [Hardware Reference](
 ## Resources
 
 - [VLSI Interview Questions](http://asic.co.in/Index_files/vlsi_interview_questions.htm)
-
---8<-- "includes/abbreviations.md"

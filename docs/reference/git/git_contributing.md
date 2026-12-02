@@ -39,7 +39,7 @@ Creating a pull request:
 - Add reviewers to test the pull request
 - Once the pull request is ready to merge into the main branch, I recommend the "Squash and Merge" merge method to keep the main branch commit history clear and concise,
 or "Rebase and Merge" for hotfixes and one off commits
-    - Learn more about GitHub merge types and best practices [here](https://rietta.com/blog/github-merge-types/)
+    - Learn more about [GitHub merge types and best practices](https://rietta.com/blog/github-merge-types/)
 
 ## Updating your local repository
 
@@ -73,7 +73,7 @@ git remote prune origin
 - Actions: automate, customize, and execute software development workflows
     - [Actions documentation](https://docs.github.com/en/actions)
     - [GitHub Marketplace - Actions](https://github.com/marketplace?type=actions)
-    - [Explanation of this project's workflows](../mkdocs.md#ci-cd-using-github-actions)
+    - [Explanation of this project's workflows](https://github.com/patrick-5546/notes#ci)
     - [Encrypted secrets documentation](https://docs.github.com/en/actions/security-guides/encrypted-secrets)
 - Wiki: host very basic documentation,
 [GitHub Flavored Markdown](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) only

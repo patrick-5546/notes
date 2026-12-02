@@ -1,8 +1,10 @@
 {
-    "recommendations": [
-        "davidanson.vscode-markdownlint",
-        "ms-python.python",
-        "redhat.vscode-yaml",
-        "streetsidesoftware.code-spell-checker"
-    ]
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "github.vscode-github-actions",
+    "rvben.rumdl",
+    "tekumara.typos-vscode",
+    "tombi-toml.tombi",
+    "zensical.zensical-studio"
+  ]
 }

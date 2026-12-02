@@ -1,34 +1,57 @@
 # notes
 
-Website for my notes on various programming-related topics.
+My notes on various programming-related topics, published at <https://patrick-5546.github.io/notes/>.
+The site is built with [Zensical](https://zensical.org/), and its
+[Zensical page](https://patrick-5546.github.io/notes/reference/zensical/) explains how it's set up and deployed.
 
 ## Setup
 
-1. Clone repository
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), GNU make 4 or newer, and Git.
+Then clone the repository and install its dependencies:
 
-    ```
-    git clone https://github.com/patrick-5546/notes.git
-    ```
+```sh
+git clone https://github.com/patrick-5546/notes.git
+cd notes
+uv sync
+```
 
-2. Install dependencies
+macOS's own make, 3.81, is too old: install a newer one with `brew install make`, and run it as `gmake`.
+On Windows, use WSL.
 
-    ```
-   pip install -r docs/requirements.txt
-   ```
+## Commands
 
-    - Can do this in a [Python virtual environment](https://patrick-5546.github.io/notes/reference/python/#virtual-environments)
+| Command | Description |
+| ------- | ----------- |
+| `make serve` | Preview the site at `http://localhost:8000`, with drafts, rebuilding it as pages change |
+| `make build` | Build the site into `site/`; a broken link or anchor fails it |
+| `make lint` | Check the Markdown with rumdl, the spelling with typos, and the GitHub workflows with actionlint and zizmor |
+| `make format` | Fix what rumdl can in the Markdown |
+| `make links` | Check the links to other sites with [lychee](https://lychee.cli.rs/) |
+| `make clean` | Remove the built site and the build caches |
 
-3. Manually install [social plugin OS dependencies](https://squidfunk.github.io/mkdocs-material/plugins/requirements/image-processing/#cairo-graphics)
+`GH_TOKEN=$(gh auth token) make lint` also runs zizmor's online audits.
 
-## Run
+## Writing Notes
 
-### VS Code
+- Each page is a Markdown file in `docs/`, written in Python Markdown with the extensions that `zensical.toml` enables.
+  The [authoring guide](https://zensical.org/docs/authoring/markdown/) describes the syntax.
+- Add a new page to `nav` in `zensical.toml`; the build doesn't warn about a page missing from it.
+- Indent the content nested in lists, admonitions, and content tabs by four spaces.
+- Define an abbreviation in `includes/abbreviations.md`, which every page gets.
+- Name a page that isn't ready `<name>.draft.md`: `make serve` shows it, and the published site leaves it out.
 
-1. `CTRL+P` to open Quick Open
-2. Run a launch configuration
-    - "debug Run Application" runs `mkdocs serve`
-    - "debug Launch Application" runs `mkdocs serve` and opens the application in a new Microsoft Edge window
+## CI
 
-### Command Line
+- The [CI workflow](.github/workflows/ci.yml) runs `make lint` and `make build` on every push and pull request.
+- The [Links workflow](.github/workflows/links.yml) runs `make links` weekly, and on pull requests that change it or `lychee.toml`.
+- The [Deploy workflow](.github/workflows/deploy.yml) publishes the site on every push to main.
 
-1. `mkdocs serve`
+## Updating Dependencies
+
+Dependabot proposes weekly updates for the Python packages and the workflows' actions.
+To update the Python packages by hand, run `uv lock --upgrade`.
+
+## Conventions
+
+Pull requests are squash-merged, and labelled `new`, `update`, or `infrastructure` for the release notes.
+Commit subjects are imperative, without a final period, such as "Add a page about Docker".

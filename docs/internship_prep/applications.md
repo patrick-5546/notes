@@ -34,7 +34,7 @@ In economic terms, my strategy has a high upfront cost, but minimal recurring co
 - Shorten resume by cutting experiences: consider relevance to the position and similarity to other experiences
     - Can put everything on LinkedIn and link to your profile in the resume
     - Can have multiple resumes for different types of jobs (e.g., software, firmware, hardware)
-- Lengthen resume by padding experiences: consider mentioning transferrable soft skills
+- Lengthen resume by padding experiences: consider mentioning transferable soft skills
     - For example, Agile methodologies, proactive/self-motivated nature, leadership, communication, documentation
 - If you don't have many relevant experiences, considering adding sections on work/volunteer experience and non-technical interests to differentiate yourself from other applicants
 

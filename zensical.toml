@@ -1,0 +1,198 @@
+[project]
+site_name = "Patrick's Notes"
+site_url = "https://patrick-5546.github.io/notes/"
+site_description = "Patrick Creighton's notes on programming: Windows and Linux setup, internship preparation, and references for Git, Unix and more."
+site_author = "Patrick Creighton"
+copyright = 'Dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>'
+
+repo_url = "https://github.com/patrick-5546/notes"
+repo_name = "patrick-5546/notes"
+
+strict = true
+draft_docs = "*.draft.md"
+
+nav = [
+    { "Home" = "index.md" },
+    { "Setup" = [
+        "setup/index.md",
+        { "CLI" = [
+            { "Common" = "setup/cli/common-cli.md" },
+            { "Unix" = "setup/cli/unix-cli.md" },
+            { "Windows" = "setup/cli/windows-cli.md" },
+        ] },
+        { "Terminal" = [
+            { "Unix" = "setup/terminals/unix-terminal.md" },
+            { "Windows" = "setup/terminals/windows-terminal.md" },
+        ] },
+        { "IDE" = "setup/ide.md" },
+        { "GUI" = [
+            { "Windows" = "setup/gui/windows-gui.md" },
+        ] },
+    ] },
+    { "Internship Preparation" = [
+        "internship_prep/index.md",
+        { "Applications" = "internship_prep/applications.md" },
+        { "Interview Preparation" = "internship_prep/interview_prep.md" },
+        { "Hardware Interviews" = [
+            { "Reference" = "internship_prep/hardware/hw_reference.md" },
+            { "Questions" = "internship_prep/hardware/hw_questions.md" },
+        ] },
+        { "Software Interviews" = [
+            { "Reference" = "internship_prep/software/sw_reference.md" },
+            { "Questions" = "internship_prep/software/sw_questions.md" },
+        ] },
+    ] },
+    { "Reference" = [
+        { "Bookmarks" = "reference/bookmarks.md" },
+        { "Git" = [
+            { "Contribution Process" = "reference/git/git_contributing.md" },
+            { "Commands" = "reference/git/git_commands.md" },
+            { "Advanced Features" = "reference/git/git_advanced.md" },
+        ] },
+        { "Unix Commands" = "reference/unix.md" },
+        { "Zensical" = "reference/zensical.md" },
+        { "Python" = "reference/python.md" },
+        { "SSH" = "reference/ssh.md" },
+        { "Windows Shortcuts" = "reference/shortcuts.md" },
+        { "WSL" = "reference/wsl.md" },
+    ] },
+    { "About Me" = "profile.md" },
+]
+
+# KaTeX's latest 0.x release, as in Zensical's docs.
+extra_css = [
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.css",
+]
+extra_javascript = [
+    "javascripts/katex.js",
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0/dist/contrib/auto-render.min.js",
+]
+
+[project.theme]
+language = "en"
+favicon = "assets/images/favicon.svg"
+features = [
+    "announce.dismiss",
+    # "content.action.edit",
+    # "content.action.view",
+    "content.code.annotate",
+    "content.code.copy",
+    "content.code.select",
+    "content.footnote.tooltips",
+    "content.tabs.link",
+    "content.tooltips",
+    # "header.autohide",
+    # "navigation.expand",
+    "navigation.footer",
+    "navigation.indexes",
+    "navigation.instant",
+    "navigation.instant.prefetch",
+    # "navigation.instant.progress",
+    "navigation.path",
+    # "navigation.prune",
+    "navigation.sections",
+    "navigation.tabs",
+    # "navigation.tabs.sticky",
+    "navigation.top",
+    "navigation.tracking",
+    "search.highlight",
+    "toc.follow",
+    # "toc.integrate",
+]
+
+[project.theme.icon]
+logo = "lucide/notebook-pen"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "teal"
+accent = "teal"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/patrick-5546"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/patrick-5546/"
+name = "LinkedIn"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:pcreighton429@gmail.com"
+name = "Email"
+
+[project.plugins.git-revision-date-localized]
+timezone = "America/Vancouver"
+# A page that isn't committed yet shows the build date, instead of failing the strict build.
+strict = false
+
+[project.plugins.social]
+
+[project.plugins.glightbox]
+
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+sections."About" = ["index.md", "profile.md"]
+sections."Setup" = ["setup/*.md"]
+sections."Internship Preparation" = ["internship_prep/*.md"]
+sections."Reference" = ["reference/*.md"]
+
+[project.plugins.redirects.redirect_maps]
+"reference/mkdocs.md" = "reference/zensical.md"
+
+[project.plugins.minify]
+minify_html = true
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.auto_append = ["includes/abbreviations.md"]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences.custom_fences = [
+    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

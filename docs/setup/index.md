@@ -36,5 +36,3 @@ To have the same experience on all the computers I use (personal, work, school, 
     - Largely based on my Vim and Microsoft Edge keyboard shortcuts
 3. Standardized CLI configuration across shells
 4. Wrote these notes so that I remember how everything works
-
---8<-- "includes/abbreviations.md"

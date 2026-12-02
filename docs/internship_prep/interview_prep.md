@@ -25,7 +25,7 @@ Good topics to practice talking about include:
 
 - Collaborating with colleagues to find the best possible solution
     - Receptive to feedback and varying perspectives
-    - Each person has different strenghts
+    - Each person has different strengths
 - Bottom up approach - reusability, test each small part
 - Besides performance, consider reliability, sustainable, and reparability
 

@@ -16,6 +16,4 @@ This module brings the Unix CLI experience to PowerShell. I use it to add Vi mod
 I primarily use it to install software using [WinGet](https://github.com/microsoft/winget-cli), the official Windows package manager.
 The CLI of WinGet is pretty complex, so I find UniGetUI useful for managing it in an intuitive way.
 
-The complete list of apps I install using UniGetUI can be found [here](https://github.com/patrick-5546/dotfiles/tree/main/reference_dotfiles/wingetui).
-
---8<-- "includes/abbreviations.md"
+See the [complete list of apps I install using UniGetUI](https://github.com/patrick-5546/dotfiles/tree/eb8f064343f863cb1b8227b03b62782bcf5eed64/reference_dotfiles/wingetui).

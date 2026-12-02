@@ -10,7 +10,7 @@ This is what my Unix terminal configuration looks like on Ubuntu 18.04.
 
 [Alacritty](https://github.com/alacritty/alacritty) is a fast, aesthetic, and customizable terminal emulator.
 
-Configuration file: [`.dot_alacritty.toml`](https://github.com/patrick-5546/dotfiles/blob/main/dot_alacritty.toml).
+Configuration file: [`.dot_alacritty.toml`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/dot_alacritty.toml).
 
 ## Tmux
 
@@ -23,5 +23,5 @@ Configuration file: [`.tmux.conf`](https://github.com/patrick-5546/dotfiles/blob
 
 Resources:
 
-- [Useful Tmux Configuration Examples](https://dev.to/iggredible/useful-tmux-configuration-examples-k3g)
+- [Useful Tmux Configuration Examples](https://web.archive.org/web/20240621183314/https://dev.to/iggredible/useful-tmux-configuration-examples-k3g)
 - [A Guide to Customizing your tmux.conf](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/)

@@ -1,0 +1,13 @@
+# Only dead links fail: some sites refuse GitHub's runners with 403, and github.com rate-limits them
+# with 429 or 503.
+accept = ["200..=299", "403", "429", "503"]
+
+# LinkedIn answers 999 for every profile.
+exclude = ["^https://www\\.linkedin\\.com/"]
+
+# github.com answers bursts of requests with 503s, which would leave its pages unchecked.
+host_concurrency = 2
+host_request_interval = "500ms"
+
+# Locally, skip the links that passed in the last day.
+cache = true

@@ -13,7 +13,7 @@ Configuration files:
 
 - Unix: [`.config/zsh/aliases.zsh`](https://github.com/patrick-5546/dotfiles/blob/main/dot_config/zsh/aliases.zsh)
 - Windows: [`Documents/PowerShell/aliases.ps1`](https://github.com/patrick-5546/dotfiles/blob/main/Documents/PowerShell/aliases.ps1)
-- Git (aliases are at the bottom): [`.gitconfig`](https://github.com/patrick-5546/dotfiles/blob/main/dot_gitconfig.tmpl)
+- Git (aliases are at the bottom): [`.gitconfig`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/dot_gitconfig.tmpl)
 
 ### Functions
 
@@ -35,7 +35,7 @@ Configuration files:
 See [Contributing to a Git Repository](../../reference/git/git_contributing.md) and [Git Commands](../../reference/git/git_commands.md)
 for my notes on Git.
 
-Configuration file: [`.gitconfig`](https://github.com/patrick-5546/dotfiles/blob/main/dot_gitconfig.tmpl).
+Configuration file: [`.gitconfig`](https://github.com/patrick-5546/dotfiles/blob/eb8f064343f863cb1b8227b03b62782bcf5eed64/dot_gitconfig.tmpl).
 
 #### Git CLI
 
@@ -44,7 +44,7 @@ but I mainly use it to login to GitHub.
 
 #### Delta
 
-[Delta](https://github.com/dandavison/delta) is a syntax-highting pager for git, diff, and grep output.
+[Delta](https://github.com/dandavison/delta) is a syntax-highlighting pager for git, diff, and grep output.
 It makes `git diff` so much easier to understand.
 
 #### Lazygit
@@ -77,5 +77,3 @@ that can be used to view files and interactively navigate to directories.
 
 [Zoxide](https://github.com/ajeetdsouza/zoxide) is an alternative to `cd` that can jump to frequently directories
 with just a few letters instead of their entire path.
-
---8<-- "includes/abbreviations.md"
