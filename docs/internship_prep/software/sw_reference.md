@@ -10,15 +10,15 @@ Which resources I use to study DSA and how I use them.
 
 Learn/review:
 
--   The [Tech Interview Handbook](https://www.techinterviewhandbook.org/) is one of the best resources for preparing for SWE interviews
-    -   Learn/review topics following the [Algorithms Cheatsheet](https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/)
+- The [Tech Interview Handbook](https://www.techinterviewhandbook.org/) is one of the best resources for preparing for SWE interviews
+    - Learn/review topics following the [Algorithms Cheatsheet](https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/)
         - Lists topics in priority order
         - For each topic, provides a short summary, explains related implementation techniques, gives related LeetCode problems, and much more
-    -   Customize a LeetCode study plan according to your needs using [Grind 75](https://www.techinterviewhandbook.org/grind75)
--   [Programiz DSA tutorials](https://www.programiz.com/dsa) is a more comprehensive resource on DSA topics
+    - Customize a LeetCode study plan according to your needs using [Grind 75](https://www.techinterviewhandbook.org/grind75)
+- [Programiz DSA tutorials](https://www.programiz.com/dsa) is a more comprehensive resource on DSA topics
     - Provides detailed explanations
     - Gives example implementations in multiple popular programming languages
--   [NeetCode.io](https://neetcode.io/) is an excellent resource that classifies LeetCode problems by topic
+- [NeetCode.io](https://neetcode.io/) is an excellent resource that classifies LeetCode problems by topic
     - Lists both Blind 75 and NeetCode 150 LeetCode problems
     - Provides an algorithms roadmap
     - Can be used to track your progress
@@ -26,9 +26,9 @@ Learn/review:
 
 Implement:
 
--   I implement key algorithms myself and commit them to a private repository
--   I use the [LeetCode VS Code extension](https://marketplace.visualstudio.com/items?itemName=LeetCode.vscode-leetcode)
-    to solve LeetCode problems in VS Code
+- I implement key algorithms myself and commit them to a private repository
+- I use the [LeetCode VS Code extension](https://marketplace.visualstudio.com/items?itemName=LeetCode.vscode-leetcode)
+  to solve LeetCode problems in VS Code
     - First I try to solve problems myself
     - Then I compare it to the most upvoted solutions on LeetCode
     - Next I comment what I could have done better
@@ -37,12 +37,12 @@ Implement:
 
 #### Before an online assessment or interview
 
-1.  I create a new folder in my LeetCode solutions repo (see the section above for more details)
+1. I create a new folder in my LeetCode solutions repo (see the section above for more details)
     - The file path can be customized using the `leetcode.filePath` VS Code setting
-2.  I solve Leetcode problems that the company has asked in the past
-    -   Search for relevant Reddit posts
-    -   Can filter LeetCode problems by company using [LeetCode Patterns](https://seanprashad.com/leetcode-patterns/)
-    -   There may be an up-to-date repository that sorts Leetcode problems asked by companies by frequency
+2. I solve Leetcode problems that the company has asked in the past
+    - Search for relevant Reddit posts
+    - Can filter LeetCode problems by company using [LeetCode Patterns](https://seanprashad.com/leetcode-patterns/)
+    - There may be an up-to-date repository that sorts Leetcode problems asked by companies by frequency
         - [The repository for 2022](https://github.com/hxu296/leetcode-company-wise-problems-2022) (last updated May 2022)
 
 #### After an online assessment or interview
@@ -116,11 +116,11 @@ For more, see Programiz [adjacency list](https://www.programiz.com/dsa/graph-adj
 
 Comparing two popular search algorithms.
 
-| Basis for comparison | Breadth-first search                  | Depth-first search |
-| -------------------- | ------------------------------------- | ------------------ |
-| Edge types           | Discovery and cross                   | Discovery and back |
-| Implemented using    | Queue                                 | Stack              |
-| Used for             | Shortest path from root to any vertex | Topological sort   |
+| Basis for comparison  | Breadth-first search                  | Depth-first search |
+| --------------------- | ------------------------------------- | ------------------ |
+| Edge types            | Discovery and cross                   | Discovery and back |
+| Implemented using     | Queue                                 | Stack              |
+| Used for              | Shortest path from root to any vertex | Topological sort   |
 
 Common features:
 
@@ -131,10 +131,10 @@ For more, see Programiz [BFS](https://www.programiz.com/dsa/graph-bfs) and [DFS]
 
 #### Greedy algorithms
 
--   Dijkstra: finds shortest path of directed graph with nonnegative edge weights
+- Dijkstra: finds shortest path of directed graph with nonnegative edge weights
     - Checks `D(u) + w(u, v)` for being less `D(v)` in RELAX.
--   Kruskal: find MST using min heap of edge weights in $O(m\log n)$
--   Prim: find MST of undirected graph
+- Kruskal: find MST using min heap of edge weights in $O(m\log n)$
+- Prim: find MST of undirected graph
     - Checks `w(u, v)` for being less than `D(v)` in RELAX.
 
 For more, see [Programiz greedy algorithms notes](https://www.programiz.com/dsa/greedy-algorithm).
@@ -143,13 +143,13 @@ For more, see [Programiz greedy algorithms notes](https://www.programiz.com/dsa/
 
 Definitions:
 
--   $P$: all decision problems that can be solved in polynomial time
--   $NP$: all decision problems for which the instances where the answer is "yes" have proofs that can be verified in
-    \[nondeterministic\] polynomial time
+- $P$: all decision problems that can be solved in polynomial time
+- $NP$: all decision problems for which the instances where the answer is "yes" have proofs that can be verified in
+  \[nondeterministic\] polynomial time
     - Has an efficient verifier, but **may not** have an efficient solver
--   NP-complete: all problems in $NP$ which can be reduced to any other $NP$ problem in polynomial time
+- NP-complete: all problems in $NP$ which can be reduced to any other $NP$ problem in polynomial time
     - Has an efficient verifier, but **does not** have an efficient solver
--   NP-hard: all problems that are reducible to a known NP-complete problem (like boolean satisfiability, SAT)
+- NP-hard: all problems that are reducible to a known NP-complete problem (like boolean satisfiability, SAT)
     - Any NP-complete problem can be reduced to any NP-hard problem in polynomial time &rarr;
       all NP-complete problems can be reduced to any NP-hard problem in polynomial time &rarr;
       if there is a solution to one NP-hard problem in polynomial time, there is a solution all $NP$ problems in
@@ -159,9 +159,9 @@ For more, see [this StackOverflow answer](https://stackoverflow.com/a/1857342).
 
 Proving a problem $P$ is NP-complete:
 
-1.  Prove that $P$ is in $NP$
+1. Prove that $P$ is in $NP$
     - Show what kind of proof for instances where the answer is "yes" can be checked in polynomial time
-2.  Prove that $P$ can be reduced to a $NP$ problem in polynomial time
+2. Prove that $P$ can be reduced to a $NP$ problem in polynomial time
     - Give a polynomial time algorithm that transforms instances of a known NP-complete problem into instances of $P$
       with the same answer
 

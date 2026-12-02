@@ -11,11 +11,11 @@ If their site does not have cover the desired content, `man <command>` to view t
 
 Aliases are custom commands that map to a longer command.
 
-| Command                     | Description                      |
-| --------------------------- | -------------------------------- |
-| `alias <alias>="<command>"` | Create an alias                  |
-| `which <alias/command>`     | Locate an alias/command          |
-| `alias`                     | View the mappings of all aliases |
+| Command     | Description                          |
+| ----------- | ------------------------------------ |
+| `alias <alias>="<command>"` | Create an alias |
+| `which <alias/command>` | Locate an alias/command |
+| `alias` | View the mappings of all aliases |
 
 My shell aliases can be found in [`aliases.zsh`](https://github.com/patrick-5546/dotfiles/blob/main/dot_config/zsh/aliases.zsh).
 
@@ -27,11 +27,11 @@ Resources:
 
 Estimates disk usage of the given files or directories.
 
-| Command                           | Description                                            |
-| --------------------------------- | ------------------------------------------------------ |
-| `du -ha <file/directory>`         | Get size of each file within the directory recursively |
-| `du -h --max-depth=1 <directory>` | Get size of directories up to the first level          |
-| `du -hs`                          | Get only the size of the current working directory     |
+| Command     | Description                          |
+| ----------- | ------------------------------------ |
+| `du -ha <file/directory>` | Get size of each file within the directory recursively |
+| `du -h --max-depth=1 <directory>` | Get size of directories up to the first level |
+| `du -hs` | Get only the size of the current working directory |
 
 Resources:
 
@@ -41,10 +41,10 @@ Resources:
 
 Recursively searches for files and directories.
 
-| Command                                   | Description                             |
-| ----------------------------------------- | --------------------------------------- |
-| `find -type f -iname <filename>`          | Search for files by name, ignoring case |
-| `find -type f -name '*.<file_extension>'` | Search for files by extension           |
+| Command | Description |
+| ------- | ----------- |
+| `find -type f -iname <filename>` | Search for files by name, ignoring case |
+| `find -type f -name '*.<file_extension>'` | Search for files by extension |
 
 Resources:
 
@@ -54,26 +54,26 @@ Resources:
 
 Read contents of a file or command output quickly and without filling up terminal.
 
-| Command            | Description                                                                     |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `less <filename>`  | Read the contents of a file                                                     |
+| Command | Description |
+| ------- | ----------- |
+| `less <filename>` | Read the contents of a file |
 | `<command> | less` | Read the standard output (what would be printed to the terminal) of `<command>` |
 
 ??? info "Commands inside less"
 
-    | Command     | Description                         |
-    | ----------- | ----------------------------------- |
-    | `h`         | Display help                        |
-    | `q`         | Exit                                |
-    | `g`         | Go to first line of file            |
-    | _#_`g`      | Go to line _#_                      |
-    | `G`         | Go to last line of file             |
-    | `j`/`k`     | Move forward and backward by line   |
-    | `f`/`b`     | Move forward and backward by window |
-    | `-N`        | Toggle line numbers                 |
-    | `-S`        | Toggle chopping long lines          |
-    | `/<string>` | Search for `<string>`               |
-    | `n`/`N`     | Navigate between search matches     |
+    | Command | Description |
+    | ------- | ----------- |
+    | `h` | Display help |
+    | `q` | Exit |
+    | `g` | Go to first line of file |
+    | *#*`g` | Go to line *#* |
+    | `G` | Go to last line of file |
+    | `j`/`k` | Move forward and backward by line |
+    | `f`/`b` | Move forward and backward by window |
+    | `-N` | Toggle line numbers |
+    | `-S` | Toggle chopping long lines |
+    | `/<string>` | Search for `<string>` |
+    | `n`/`N` | Navigate between search matches |
 
 Resources:
 
@@ -84,15 +84,15 @@ Resources:
 I use screen to perform long-running tasks on a remote machine. It enables me to connect and disconnect from the machine
 (i.e. via [SSH](./ssh.md)) without exiting the command.
 
-| Command                     | Description                                          |
-| --------------------------- | ---------------------------------------------------- |
-| `screen -S <session_name>`  | Start a named screen session                         |
-| `screen -d`                 | Detach from current screen                           |
-| ++ctrl+alt++ then ++d++     | Detach from current screen when a command is running |
-| `screen -ls`                | List running screens and their session IDs           |
-| `screen -r <session_id>`    | Reattach to screen                                   |
-| `screen -d -r <session_id>` | Reattach to screen from inside another screen        |
-| `exit`                      | Terminate current screen                             |
+| Command     | Description                          |
+| ----------- | ------------------------------------ |
+| `screen -S <session_name>` | Start a named screen session |
+| `screen -d` | Detach from current screen |
+| ++ctrl+alt++ then ++d++ | Detach from current screen when a command is running |
+| `screen -ls` | List running screens and their session IDs |
+| `screen -r <session_id>` | Reattach to screen |
+| `screen -d -r <session_id>` | Reattach to screen from inside another screen |
+| `exit` | Terminate current screen |
 
 ??? bug "`screen` in WSL"
 
@@ -105,11 +105,11 @@ I use screen to perform long-running tasks on a remote machine. It enables me to
 
     To Fix
 
-    1.  Create an alternate screen directory with the appropriate permissions
+    1. Create an alternate screen directory with the appropriate permissions
     ```
     mkdir ~/.screen && chmod 700 ~/.screen
     ```
-    2.  Point the `SCREENDIR` environment variable to that directory
+    2. Point the `SCREENDIR` environment variable to that directory
     ``` shell title=".bashrc file or equivalent"
     export SCREENDIR=$HOME/.screen
     ```

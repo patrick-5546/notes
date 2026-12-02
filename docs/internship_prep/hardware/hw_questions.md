@@ -14,26 +14,26 @@ The answers to some of these questions can be found in the [Hardware Reference](
 
 ## Seeking my second internship
 
--   Draw and compare the waveforms for a latch and DFF
--   How to select between a Mealy and Moore FSM
--   Implement a buffer and inverter from a NAND or XOR gate
--   Implement DFFs (synchronous and asynchronous reset, enable) and latch in Verilog
--   Different types of power dissipation
--   Different types of adders
--   Hardware multiplication and alternatives
--   One hot vs binary FSM state encodings
--   Causes of inferred latches
--   Applications of latches
--   Causes and fixes for setup and hold time violations
--   Causes and fixes for clock domain crossings; metastability
--   Gray code applications
--   SystemVerilog vs Verilog
+- Draw and compare the waveforms for a latch and DFF
+- How to select between a Mealy and Moore FSM
+- Implement a buffer and inverter from a NAND or XOR gate
+- Implement DFFs (synchronous and asynchronous reset, enable) and latch in Verilog
+- Different types of power dissipation
+- Different types of adders
+- Hardware multiplication and alternatives
+- One hot vs binary FSM state encodings
+- Causes of inferred latches
+- Applications of latches
+- Causes and fixes for setup and hold time violations
+- Causes and fixes for clock domain crossings; metastability
+- Gray code applications
+- SystemVerilog vs Verilog
     - Purpose of for loops in SystemVerilog
--   Transistors
--   RC circuits
--   Clock jitter, skew
--   Setup and hold slack
--   Draw a state machine diagram of an elevator (more details about the elevator's functionality were given)
+- Transistors
+- RC circuits
+- Clock jitter, skew
+- Setup and hold slack
+- Draw a state machine diagram of an elevator (more details about the elevator's functionality were given)
 
 ## Resources
 

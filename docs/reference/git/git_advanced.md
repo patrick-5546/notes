@@ -109,24 +109,24 @@ There may be cases where you want to keep mirrors of your repository.
 
 - The original remote repository is given the identifier `origin` by default
 
-| Command                                          | Description                                                      |
-| ------------------------------------------------ | ---------------------------------------------------------------- |
+| Command | Description |
+| --------- | ----------- |
 | `git remote add <repo name> <repo base url>.git` | Add a remote repository and give it the identifier `<repo name>` |
-| `git push <repo name> --all`                     | Push all branches to a remote repository                         |
-| `git remote -v`                                  | List remote repositories                                         |
-| `git remote remove <repo name>`                  | Remove a remote repository                                       |
+| `git push <repo name> --all` | Push all branches to a remote repository |
+| `git remote -v` | List remote repositories |
+| `git remote remove <repo name>` | Remove a remote repository |
 
 ## Submodules
 
 Add a Git repository inside another Git repository, usually to serve as a dependency.
 
-| Command                                              | Description                                                                                 |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `git submodule add <repo base url>.git`              | Add a repository as a submodule of the current repository                                   |
-| `git diff --submodule`                               | Better diff for submodules from the parent repository                                       |
-| `git submodule update --remote --merge`              | Update submodules to their latest remote commits                                            |
-| `git submodule update --init --recursive`            | Recursively initialize and update submodules to the commits in the remote parent repository |
-| `git clone --recurse-submodules <repo base url>.git` | Clone a repository and recursively initialize all its submodules                            |
+| Command | Description |
+| --------- | ----------- |
+| `git submodule add <repo base url>.git` | Add a repository as a submodule of the current repository |
+| `git diff --submodule` | Better diff for submodules from the parent repository |
+| `git submodule update --remote --merge` | Update submodules to their latest remote commits |
+| `git submodule update --init --recursive` | Recursively initialize and update submodules to the commits in the remote parent repository |
+| `git clone --recurse-submodules <repo base url>.git` | Clone a repository and recursively initialize all its submodules |
 
 Resources:
 
@@ -139,13 +139,13 @@ Resources:
 Tag a commit. I usually create tags as part of [publishing a release on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository),
 but the CLI commands may come in handy if you want to delete a release and its associated tag.
 
-| Command                                    | Description                                    |
-| ------------------------------------------ | ---------------------------------------------- |
-| `git tag -d <tag name>`                    | Delete local tag                               |
+| Command | Description |
+| --------- | ----------- |
+| `git tag -d <tag name>` | Delete local tag |
 | `git tag -a <tag name> -m "<description>"` | Create an annotated tag for the current commit |
-| `git push --tags`                          | Push tags to the remote repository             |
-| `git show <tag name>`                      | See tag information                            |
-| `git checkout <tag name>`                  | Checkout to the commit that a tag points to    |
+| `git push --tags` | Push tags to the remote repository |
+| `git show <tag name>` | See tag information |
+| `git checkout <tag name>` | Checkout to the commit that a tag points to |
 
 Resources:
 
@@ -155,13 +155,13 @@ Resources:
 
 Git work trees allow you to have allow you to develop multiple branches of a repository at the same time.
 
-| Command                                         | Description                                                                                                                    |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `git clone --bare <repo base url>.git`          | Clone a repository as a bare repository                                                                                        |
-| `git worktree add <directory>`                  | Create a work tree at the specified location, checking out to the branch of the same name or creating one if it does not exist |
-| `git worktree add -b <branch name> <directory>` | Same as above, but needed if `<branch name>` contains forward slashes                                                          |
-| `git worktree list`                             | List all work trees                                                                                                            |
-| `git worktree remove <directory>`               | Remove a worktree at the specified location                                                                                    |
+| Command | Description |
+| --------- | ----------- |
+| `git clone --bare <repo base url>.git` | Clone a repository as a bare repository |
+| `git worktree add <directory>` | Create a work tree at the specified location, checking out to the branch of the same name or creating one if it does not exist |
+| `git worktree add -b <branch name> <directory>` | Same as above, but needed if `<branch name>` contains forward slashes |
+| `git worktree list` | List all work trees |
+| `git worktree remove <directory>` | Remove a worktree at the specified location |
 
 Resources:
 

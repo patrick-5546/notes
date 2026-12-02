@@ -17,9 +17,8 @@ exclude-newer = "7 days"
 # Python Markdown, which nests lists, and the content of admonitions and tabs, by four spaces, and
 # its extensions, such as admonitions, content tabs and snippets.
 flavor = "mkdocs"
-# No line length limit, as in Zensical's own docs. Zensical Studio's formatter starts a list item's
-# text at its nested content's four-space indent, so the spaces after a list marker vary.
-disable = ["MD013", "MD030"]
+# No line length limit, as in Zensical's own docs.
+disable = ["MD013"]
 # The issue template's bold prompts, and its blank lines to fill in.
 exclude = [".github/ISSUE_TEMPLATE"]
 

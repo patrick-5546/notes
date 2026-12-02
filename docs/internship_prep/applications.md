@@ -10,7 +10,6 @@ In economic terms, my strategy has a high upfront cost, but minimal recurring co
 ## Resume
 
 !!! quote ""
-
     How your experiences and achievements make you the best candidate for the position
 
 ### Technical skills
@@ -20,29 +19,28 @@ In economic terms, my strategy has a high upfront cost, but minimal recurring co
 
 ### Experiences
 
--   3-point structure
+- 3-point structure
     1. Overview/context/ of the experience
     2. Result/achievement (ideally quantitative)
     3. What you specifically did/learned
--   [Recruiters don't look at a resume very long, and often read in an F-pattern](https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/)
+- [Recruiters don't look at a resume very long, and often read in an F-pattern](https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/)
     - Clear sections and headers
     - Concise sentences
     - Phrase sentences so that keys words are at the beginning
 
 ### Length
 
--   1 page for US or larger companies, 2 pages for Canada or smaller companies
--   Shorten resume by cutting experiences: consider relevance to the position and similarity to other experiences
+- 1 page for US or larger companies, 2 pages for Canada or smaller companies
+- Shorten resume by cutting experiences: consider relevance to the position and similarity to other experiences
     - Can put everything on LinkedIn and link to your profile in the resume
     - Can have multiple resumes for different types of jobs (e.g., software, firmware, hardware)
--   Lengthen resume by padding experiences: consider mentioning transferable soft skills
+- Lengthen resume by padding experiences: consider mentioning transferable soft skills
     - For example, Agile methodologies, proactive/self-motivated nature, leadership, communication, documentation
--   If you don't have many relevant experiences, considering adding sections on work/volunteer experience and non-technical interests to differentiate yourself from other applicants
+- If you don't have many relevant experiences, considering adding sections on work/volunteer experience and non-technical interests to differentiate yourself from other applicants
 
 ## Cover Letter
 
 !!! quote ""
-
     Quick to write, yet high quality & personalized
 
 ### When to write cover letters
@@ -61,20 +59,20 @@ to do so:
 
 ### Format
 
-1.  Introduction
-    -   Passion for role
-    -   Passion for company products/services/achievements/work culture
-    -   Mention personal contacts and other interactions with the company you have had
-    -   General statement about what makes you a good fit
+1. Introduction
+    - Passion for role
+    - Passion for company products/services/achievements/work culture
+    - Mention personal contacts and other interactions with the company you have had
+    - General statement about what makes you a good fit
         - Include vocabulary from the job description
-2.  Body
-    -   Describe relevant experience using the START technique
+2. Body
+    - Describe relevant experience using the START technique
         - **S**ituation - scene and context
         - **T**ask - goal
         - **A**ction - what you specifically did
         - **R**esult - achievement (make quantitative if possible), what you learned
         - **T**ransfer - how what you learned can be used in the position you are applying for
-3.  Conclusion
+3. Conclusion
     - Thank the hiring committee for their time
     - Include how they can arrange an interview
 
@@ -97,13 +95,12 @@ and maybe in the terms used in the introduction paragraph general statement.
 ## Job Search
 
 !!! quote ""
-
     Manage your time effectively
 
 ### Gather information
 
--   Attend info sessions, workshops
--   Reach out to people working at the company
+- Attend info sessions, workshops
+- Reach out to people working at the company
     - Managers, recruiters, staff, interns
     - Learn about the industry, company, and their personal experiences
     - Ask them about open positions and referrals
@@ -113,8 +110,8 @@ and maybe in the terms used in the introduction paragraph general statement.
 
 I kept track of my applications using a table similar to the one below.
 I use it to analyze the results of previous applications to determine which positions I should apply to next.
-For example, if I see that I did not have much success applying to positions with greater than _#_ applicants,
-or that require _xxxx_ skills, I would avoid applying to similar types of jobs in the future,
+For example, if I see that I did not have much success applying to positions with greater than *#* applicants,
+or that require *xxxx* skills, I would avoid applying to similar types of jobs in the future,
 or revise my resume and cover letter to strengthen those areas.
 
 | Position                  | Company | Application Deadline | Resume/CL Template | Technical Requisites          | # Applicants | % Confidence | Status   | Notes                         |

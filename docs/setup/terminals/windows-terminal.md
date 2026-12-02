@@ -16,12 +16,12 @@ Currently my configuration looks a lot more like my [Unix terminal configuration
 
 ## Setup
 
-1.  Install a [Nerd Font](https://www.nerdfonts.com/font-downloads)
+1. Install a [Nerd Font](https://www.nerdfonts.com/font-downloads)
     - The fonts I use can be found in [`windows/fonts/`](https://github.com/patrick-5546/setup/tree/master/windows/fonts)
       of my setup repository (currently I only use FiraCode)
 
-2.  My settings, themes, and profiles can be found in [`reference_dotfiles/windows_terminal/windows_terminal_settings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/windows_terminal/windows_terminal_settings.json)
-    of the dotfiles repository
+2. My settings, themes, and profiles can be found in [`reference_dotfiles/windows_terminal/windows_terminal_settings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/windows_terminal/windows_terminal_settings.json)
+   of the dotfiles repository
     - The icons I use can be found in [`windows/icons/`](https://github.com/patrick-5546/setup/tree/master/windows/icons) of my setup repository
 
 ## Shortcuts
@@ -32,14 +32,14 @@ All the available shortcuts are listed in the `Actions` tab of the settings page
 
 | Shortcut                                | Description                   | Similarity                                 |
 | --------------------------------------- | ----------------------------- | ------------------------------------------ |
-| ++ctrl+w++                              | Close pane                    | _Microsoft Edge_                           |
-| ++ctrl+shift+w++                        | Close window                  | _Microsoft Edge_                           |
+| ++ctrl+w++                              | Close pane                    | *Microsoft Edge*                           |
+| ++ctrl+shift+w++                        | Close window                  | *Microsoft Edge*                           |
 | ++alt+shift+d++                         | Duplicate pane                |                                            |
 | ++ctrl+shift+d++                        | Duplicate tab                 |                                            |
-| ++alt++ + ++j++ / ++h++ / ++l++ / ++k++ | Move focus down/left/right/up | [_My tmux setup_](./unix-terminal.md#tmux) |
+| ++alt++ + ++j++ / ++h++ / ++l++ / ++k++ | Move focus down/left/right/up | [*My tmux setup*](./unix-terminal.md#tmux) |
 | ++ctrl+tab++                            | Next tab                      | Microsoft Edge                             |
 | ++ctrl+shift+space++                    | Open new tab dropdown         |                                            |
-| ++ctrl+shift++ + _#_                    | Switch to tab, index:_#_      |                                            |
+| ++ctrl+shift++ + *#*                    | Switch to tab, index:*#*      |                                            |
 | ++ctrl+shift+p++                        | Toggle command palette        | VS Code                                    |
 
 I also removed some default shortcuts:

@@ -3,7 +3,6 @@
 For a walkthrough of the contribution process, read [First Contributions](https://github.com/firstcontributions/first-contributions/blob/master/README.md).
 
 !!! note "Comments on the First Contributions walkthrough"
-
     - If you have access to the repository, there is no need to fork it; clone and work on the repository itself
 
 ## Goals
@@ -20,9 +19,9 @@ For a walkthrough of the contribution process, read [First Contributions](https:
 
 ## Commits
 
--   Make a commit for each unit change, giving it a descriptive name
+- Make a commit for each unit change, giving it a descriptive name
     - For example: "added `<function_name>` function", "updated tests to match"
--   At the end of a session `git push`, to update the remote repository with your changes
+- At the end of a session `git push`, to update the remote repository with your changes
 
 ## Pull requests
 
@@ -33,13 +32,13 @@ Compared to committing directly to the main branch, pull requests can be used to
 
 Creating a pull request:
 
--   Describe changes, expected behavior, and how to verify
--   Link pull request to the issue it resolves: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
--   Can create as a draft if incomplete, which disables merging
+- Describe changes, expected behavior, and how to verify
+- Link pull request to the issue it resolves: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
+- Can create as a draft if incomplete, which disables merging
     - New commits to the branch will be automatically added to the pull request
--   Add reviewers to test the pull request
--   Once the pull request is ready to merge into the main branch, I recommend the "Squash and Merge" merge method to keep the main branch commit history clear and concise,
-    or "Rebase and Merge" for hotfixes and one off commits
+- Add reviewers to test the pull request
+- Once the pull request is ready to merge into the main branch, I recommend the "Squash and Merge" merge method to keep the main branch commit history clear and concise,
+or "Rebase and Merge" for hotfixes and one off commits
     - Learn more about [GitHub merge types and best practices](https://rietta.com/blog/github-merge-types/)
 
 ## Updating your local repository
@@ -59,25 +58,25 @@ git merge origin/main
 git remote prune origin
 ```
 
--   Make `git pull` or `git fetch` prune by default with `git config --global fetch.prune true`
-    -   Local branches tracking a remote that has been prunes are identified as gone in the output of `git branch -vv`
+- Make `git pull` or `git fetch` prune by default with `git config --global fetch.prune true`
+    - Local branches tracking a remote that has been prunes are identified as gone in the output of `git branch -vv`
         - Delete these branches with `git branch -D <branch1> <branch2> ...`
-    -   Reference: [Cleaning up old remote git branches](https://stackoverflow.com/questions/3184555/cleaning-up-old-remote-git-branches)
+    - Reference: [Cleaning up old remote git branches](https://stackoverflow.com/questions/3184555/cleaning-up-old-remote-git-branches)
 
 ## GitHub-specific best practices
 
--   Labels: [GitHub labels best practices](https://medium.com/@dave_lunny/sane-github-labels-c5d2e6004b63)
--   Milestones and projects: [Milestones vs. projects](https://stackoverflow.com/a/39701381)
--   Releases: [Releasing Projects on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
--   Discussions: gather feedback and ideas from non-code collaborators
+- Labels: [GitHub labels best practices](https://medium.com/@dave_lunny/sane-github-labels-c5d2e6004b63)
+- Milestones and projects: [Milestones vs. projects](https://stackoverflow.com/a/39701381)
+- Releases: [Releasing Projects on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+- Discussions: gather feedback and ideas from non-code collaborators
     - [Best practices for community conversations](https://docs.github.com/en/discussions/guides/best-practices-for-community-conversations-on-github)
--   Actions: automate, customize, and execute software development workflows
+- Actions: automate, customize, and execute software development workflows
     - [Actions documentation](https://docs.github.com/en/actions)
     - [GitHub Marketplace - Actions](https://github.com/marketplace?type=actions)
     - [Explanation of this project's workflows](https://github.com/patrick-5546/notes#ci)
     - [Encrypted secrets documentation](https://docs.github.com/en/actions/security-guides/encrypted-secrets)
--   Wiki: host very basic documentation,
-    [GitHub Flavored Markdown](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) only
+- Wiki: host very basic documentation,
+[GitHub Flavored Markdown](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) only
     - [Advanced Formatting in GitHub Markdown](https://gist.github.com/apaskulin/1ad686e42c7165cb9c22f9fe1e389558)
     - [Render a code snippet in an issue](https://docs.github.com/en/github/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet#linking-to-code)
--   [Choosing the right open source license](https://choosealicense.com/)
+- [Choosing the right open source license](https://choosealicense.com/)

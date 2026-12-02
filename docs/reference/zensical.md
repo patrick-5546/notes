@@ -20,12 +20,12 @@ and it is where the team now develops new features, so I moved the site to it.
 
 ### Project Layout
 
-| Path                        | Contents                                                                         |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| `docs/`                     | A Markdown file for every page, and the images and JavaScript they use           |
-| `includes/abbreviations.md` | The glossary, which every page gets                                              |
-| `zensical.toml`             | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
-| `zensical-studio.toml`      | Zensical Studio's lint rules                                                     |
+| Path | Contents |
+| ---- | -------- |
+| `docs/` | A Markdown file for every page, and the images and JavaScript they use |
+| `includes/abbreviations.md` | The glossary, which every page gets |
+| `zensical.toml` | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
+| `zensical-studio.toml` | Zensical Studio's lint rules |
 
 The [README](https://github.com/patrick-5546/notes) explains how to install Zensical and run it,
 and the repository's other tools.
@@ -52,11 +52,11 @@ nav = [
 Zensical has its own implementations of popular MkDocs plugins, so they need no installation:
 
 - [git-revision-date-localized](https://zensical.org/docs/compatibility/mkdocs/plugins/#git-revision-date-localized):
-  the date of each page's last change, from its Git history
+    the date of each page's last change, from its Git history
 - [social](https://zensical.org/docs/compatibility/mkdocs/plugins/#social): a card for each page, shown when a link to it is shared
 - [glightbox](https://zensical.org/docs/compatibility/mkdocs/plugins/#glightbox): opens images in a lightbox
 - [llmstxt](https://zensical.org/docs/compatibility/mkdocs/plugins/#llmstxt): `llms.txt` and `llms-full.txt` for language models,
-  and the "Copy as Markdown" button at the top of each page
+    and the "Copy as Markdown" button at the top of each page
 - [Search](https://zensical.org/docs/setup/search/), which is always on
 
 ### Drafts
@@ -103,11 +103,11 @@ WSL is a term in the glossary.
 
 ### Table, keyboard keys
 
-| Shortcut                                          | Description                       |
-| ------------------------------------------------- | --------------------------------- |
-| ++alt++ + (++shift++) + ++tab++                   | Navigate between windows          |
+| Shortcut     | Description                          |
+| ----------- | ------------------------------------ |
+| ++alt++ + (++shift++) + ++tab++ | Navigate between windows |
 | ++windows+ctrl++ + ++arrow-left++/++arrow-right++ | Navigate between virtual desktops |
-| ++f11++                                           | Fullscreen                        |
+| ++f11++ | Fullscreen |
 
 ### Task list, inline math equations
 
