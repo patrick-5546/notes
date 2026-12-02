@@ -8,9 +8,7 @@ copyright = 'Dedicated to the public domain under <a href="https://creativecommo
 repo_url = "https://github.com/patrick-5546/notes"
 repo_name = "patrick-5546/notes"
 
-# Fail the build on a broken link or anchor.
 strict = true
-# Pages named *.draft.md appear in `make serve`, but not in the published site.
 draft_docs = "*.draft.md"
 
 nav = [
@@ -61,7 +59,7 @@ nav = [
     { "About Me" = "profile.md" },
 ]
 
-# KaTeX typesets the math. As in Zensical's docs, it's the latest 0.x release, so it updates itself.
+# KaTeX's latest 0.x release, as in Zensical's docs.
 extra_css = [
     "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.css",
 ]
@@ -156,7 +154,6 @@ strict = false
 
 [project.plugins.llmstxt]
 full_output = "llms-full.txt"
-# A section's pages. `*` also matches the pages in nested folders.
 sections."About" = ["index.md", "profile.md"]
 sections."Setup" = ["setup/*.md"]
 sections."Internship Preparation" = ["internship_prep/*.md"]
@@ -187,7 +184,6 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
-# Every page gets the glossary's abbreviations. A missing file fails the build.
 pymdownx.snippets.auto_append = ["includes/abbreviations.md"]
 pymdownx.snippets.check_paths = true
 pymdownx.superfences.custom_fences = [

@@ -14,8 +14,7 @@ package = false
 exclude-newer = "7 days"
 
 [tool.rumdl]
-# Python Markdown, which nests lists, and the content of admonitions and tabs, by four spaces, and
-# its extensions, such as admonitions, content tabs and snippets.
+# Python Markdown and its extensions, which Zensical uses.
 flavor = "mkdocs"
 # No line length limit, as in Zensical's own docs.
 disable = ["MD013"]
@@ -32,7 +31,6 @@ allowed-elements = ["figure", "figcaption"]
 allow-loose-continuation = true
 
 [tool.typos.files]
-# The lockfile's hashes.
 extend-exclude = ["uv.lock"]
 
 [tool.typos.default.extend-words]

@@ -1,11 +1,4 @@
-# Python virtual environment
 .venv/
-
-# The built site
 site/
-
-# Build caches, such as the social cards
 .cache/
-
-# lychee's cache of the links it checked
 .lycheecache

@@ -1,7 +1,5 @@
 name: Deploy
 
-# Deploys the site to GitHub Pages on every push to main, and on demand. The CI workflow checks pull
-# requests, which the ruleset that protects main only lets merge once they pass.
 on:
   push:
     branches: [main]
@@ -29,7 +27,6 @@ jobs:
           # Each page's revision date comes from its Git history.
           fetch-depth: 0
           persist-credentials: false
-      # uv installs the Python that .python-version names.
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Build
         run: make build

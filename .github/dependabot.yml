@@ -4,7 +4,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    # Wait a week before adopting a new release.
     cooldown:
       default-days: 7
     groups:

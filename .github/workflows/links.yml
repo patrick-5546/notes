@@ -1,8 +1,5 @@
 name: Links
 
-# Other sites can change at any time, so lychee checks the links to them every week, and on demand.
-# It also runs on pull requests that change how it checks them. The site's own links are checked by
-# every build.
 on:
   schedule:
     # Every Saturday at 11:00 UTC
@@ -29,6 +26,5 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-      # uv installs the lychee that uv.lock pins, which reads lychee.toml.
       - name: Check links
         run: make links
