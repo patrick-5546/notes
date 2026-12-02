@@ -56,6 +56,7 @@ Zensical has its own implementations of popular MkDocs plugins, so they need no 
 - [glightbox](https://zensical.org/docs/compatibility/mkdocs/plugins/#glightbox): opens images in a lightbox
 - [llmstxt](https://zensical.org/docs/compatibility/mkdocs/plugins/#llmstxt): `llms.txt` and `llms-full.txt` for language models
 - [redirects](https://zensical.org/docs/setup/redirects/): sends `/reference/mkdocs/`, this page's URL before Zensical, here
+- [minify](https://zensical.org/docs/compatibility/mkdocs/plugins/#minify): makes the HTML smaller
 - [Search](https://zensical.org/docs/setup/search/), which is always on
 
 ### Drafts
