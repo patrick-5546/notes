@@ -40,10 +40,9 @@ lint: ## Markdown, spelling and the GitHub workflows
 	$(UV_RUN) actionlint
 	$(UV_RUN) zizmor --quiet $(if $(filter undefined,$(origin GH_TOKEN)),--offline) .github
 
-# lychee comes from the links dependency group, which only this task installs. The Links workflow
-# runs it weekly, as other sites can change at any time.
+# lychee is large, so it has its own dependency group, which only this task installs.
 links: ## Check the links to other sites
-	$(UV_RUN) --group links lychee docs includes README.md AGENTS.md
+	$(UV_RUN) --group links lychee .
 
 clean: ## Remove the built site and the build caches
 	rm -rf site .cache

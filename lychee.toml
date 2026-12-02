@@ -1,6 +1,3 @@
-# lychee checks the links to other sites, and to files, such as the README's; `zensical build` also
-# checks the site's own links, and their anchors.
-
 # Only dead links fail the check. Some sites refuse requests from GitHub's runners with 403, and
 # github.com rate-limits them with 429 or 503.
 accept = ["200..=299", "403", "429", "503"]
@@ -13,6 +10,5 @@ exclude = ["^https://www\\.linkedin\\.com/"]
 host_concurrency = 2
 host_request_interval = "500ms"
 
-# Reuse results for a day, when checking again locally.
+# Locally, skip the links that passed in the last day.
 cache = true
-max_cache_age = "1d"
