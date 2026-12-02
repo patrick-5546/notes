@@ -1,6 +1,0 @@
-{
-  // Zensical Studio formats the pages in docs/, as Python Markdown, and rumdl the other Markdown files.
-  "[markdown]": {
-    "editor.defaultFormatter": "rvben.rumdl"
-  }
-}

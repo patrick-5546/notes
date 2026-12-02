@@ -47,12 +47,6 @@ for example, `GH_TOKEN=$(gh auth token) make lint`.
 - Define an abbreviation in `includes/abbreviations.md`, which every page gets.
 - Name a page that isn't ready `<name>.draft.md`: `make serve` shows it, and the published site leaves it out.
 
-## Editors
-
-Opening the repository in VS Code recommends [Zensical Studio](https://zensical.org/studio/), with the other extensions
-in `.vscode/extensions.json`. Studio previews the pages, completes links, anchors, snippets, and icons,
-and lints and formats the pages as you write. It reads the icons from Zensical in `.venv/`, so run `uv sync` first.
-
 ## CI
 
 - The [CI workflow](.github/workflows/ci.yml) runs `make lint` and `make build` on every push and pull request.

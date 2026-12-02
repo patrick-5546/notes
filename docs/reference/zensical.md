@@ -25,7 +25,6 @@ and it is where the team now develops new features, so I moved the site to it.
 | `docs/` | A Markdown file for every page, and the images and JavaScript they use |
 | `includes/abbreviations.md` | The glossary, which every page gets |
 | `zensical.toml` | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
-| `zensical-studio.toml` | Zensical Studio's lint rules |
 
 The [README](https://github.com/patrick-5546/notes) explains how to install Zensical and run it,
 and the repository's other tools.

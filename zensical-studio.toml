@@ -1,7 +1,0 @@
-# Turns on Zensical Studio's linter, with its default rules, and the checks for each page's single
-# title that rumdl also makes (MD025 and MD041).
-version = 1
-
-[lint.rules]
-document.first-heading-h1 = "warning"
-heading.multiple-h1 = "warning"

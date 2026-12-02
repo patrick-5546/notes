@@ -4,7 +4,6 @@
     "github.vscode-github-actions",
     "rvben.rumdl",
     "tekumara.typos-vscode",
-    // TOML support, which VS Code lacks, and which Zensical Studio needs for zensical.toml.
     "tombi-toml.tombi",
     "zensical.zensical-studio"
   ]
