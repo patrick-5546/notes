@@ -7,7 +7,6 @@ copyright = 'Dedicated to the public domain under <a href="https://creativecommo
 
 repo_url = "https://github.com/patrick-5546/notes"
 repo_name = "patrick-5546/notes"
-edit_uri = "edit/main/docs/"
 
 # Fail the build on a broken link or anchor.
 strict = true
@@ -77,27 +76,31 @@ language = "en"
 favicon = "assets/images/favicon.svg"
 features = [
     "announce.dismiss",
-    "content.action.copy",
-    "content.action.edit",
-    "content.action.view",
+    # "content.action.edit",
+    # "content.action.view",
     "content.code.annotate",
     "content.code.copy",
     "content.code.select",
     "content.footnote.tooltips",
     "content.tabs.link",
     "content.tooltips",
-    "navigation.expand",
+    # "header.autohide",
+    # "navigation.expand",
     "navigation.footer",
     "navigation.indexes",
     "navigation.instant",
     "navigation.instant.prefetch",
+    # "navigation.instant.progress",
     "navigation.path",
+    # "navigation.prune",
     "navigation.sections",
     "navigation.tabs",
+    # "navigation.tabs.sticky",
     "navigation.top",
     "navigation.tracking",
     "search.highlight",
     "toc.follow",
+    # "toc.integrate",
 ]
 
 [project.theme.icon]
@@ -151,8 +154,6 @@ strict = false
 
 [project.plugins.glightbox]
 
-# llms.txt and llms-full.txt for language models, and the "Copy as Markdown" button, which only the
-# pages in a section get.
 [project.plugins.llmstxt]
 full_output = "llms-full.txt"
 # A section's pages. `*` also matches the pages in nested folders.

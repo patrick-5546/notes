@@ -54,8 +54,7 @@ Zensical has its own implementations of popular MkDocs plugins, so they need no 
     the date of each page's last change, from its Git history
 - [social](https://zensical.org/docs/compatibility/mkdocs/plugins/#social): a card for each page, shown when a link to it is shared
 - [glightbox](https://zensical.org/docs/compatibility/mkdocs/plugins/#glightbox): opens images in a lightbox
-- [llmstxt](https://zensical.org/docs/compatibility/mkdocs/plugins/#llmstxt): `llms.txt` and `llms-full.txt` for language models,
-    and the "Copy as Markdown" button at the top of each page
+- [llmstxt](https://zensical.org/docs/compatibility/mkdocs/plugins/#llmstxt): `llms.txt` and `llms-full.txt` for language models
 - [Search](https://zensical.org/docs/setup/search/), which is always on
 
 ### Drafts
@@ -65,7 +64,7 @@ See [`draft_docs`](https://zensical.org/docs/setup/basics/#draft_docs).
 
 ## Reference
 
-Demonstrations of the features I use. Use the "View source" button at the top of this page to see the Markdown syntax used.
+Demonstrations of the features I use. [This page's source](https://github.com/patrick-5546/notes/blob/main/docs/reference/zensical.md) shows their Markdown syntax.
 View the [authoring guide](https://zensical.org/docs/authoring/markdown/) for what to add to the configuration file to enable a feature.
 
 ### Collapsible blocks, code block formatting, embedding external files
