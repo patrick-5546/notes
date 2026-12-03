@@ -62,6 +62,7 @@ nav = [
 # KaTeX's latest 0.x release, as in Zensical's docs.
 extra_css = [
     "https://cdn.jsdelivr.net/npm/katex@0/dist/katex.min.css",
+    "stylesheets/extra.css",
 ]
 extra_javascript = [
     "javascripts/katex.js",
