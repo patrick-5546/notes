@@ -52,7 +52,7 @@ I also removed some default shortcuts:
 !!! info "What are panes?"
 
     A tab can be split into multiple panes, enabling you to run commands right next to each other.
-    Check out the [documentation page on panes](https://docs.microsoft.com/en-us/windows/terminal/panes) to learn more.
+    Check out the [documentation page on panes](https://learn.microsoft.com/en-us/windows/terminal/panes) to learn more.
 
 ## Resources
 

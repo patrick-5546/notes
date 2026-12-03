@@ -35,9 +35,10 @@ lint: ## Markdown, spelling and the GitHub workflows
 	$(UV_RUN) actionlint
 	$(UV_RUN) zizmor --quiet $(if $(filter undefined,$(origin GH_TOKEN)),--offline) .github
 
-# lychee is large, so it has its own dependency group, which only this task installs.
+# lychee is large, so it has its own dependency group. This task installs that group alone, so a
+# download that only the other tools need can't fail it.
 links: ## Check the links to other sites
-	$(UV_RUN) --group links lychee .
+	$(UV_RUN) --only-group links lychee .
 
 clean: ## Remove the built site and the caches
 	rm -rf site .cache .lycheecache
