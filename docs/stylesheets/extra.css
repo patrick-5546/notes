@@ -1,0 +1,4 @@
+/* Matches the logo to the favicon; the theme draws it in the header's text color. */
+.md-logo {
+  color: var(--md-primary-fg-color);
+}

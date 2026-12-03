@@ -22,7 +22,7 @@ and it is where the team now develops new features, so I moved the site to it.
 
 | Path | Contents |
 | ---- | -------- |
-| `docs/` | A Markdown file for every page, and the images and JavaScript they use |
+| `docs/` | A Markdown file for every page, and the images, JavaScript, and CSS they use |
 | `includes/abbreviations.md` | The glossary, which every page gets |
 | `zensical.toml` | The site's configuration: the page tree, theme, plugins, and Markdown extensions |
 

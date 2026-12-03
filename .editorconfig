@@ -9,7 +9,7 @@ indent_style = space
 # Python Markdown nests lists, and content in admonitions and tabs, by four spaces.
 indent_size = 4
 
-[{*.js,*.json,*.yaml,*.yml}]
+[{*.css,*.js,*.json,*.yaml,*.yml}]
 indent_size = 2
 
 [Makefile]
