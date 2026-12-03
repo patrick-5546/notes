@@ -11,3 +11,11 @@ host_request_interval = "500ms"
 
 # Locally, skip the links that passed in the last day.
 cache = true
+
+# Check that the anchor in each link, or the text in a text fragment (#:~:text=), is on its page.
+include_fragments = "full"
+
+# Admonitions and content tabs indent their content by four spaces, which lychee reads as code. So
+# check the links in code too, apart from the README's local preview address.
+include_verbatim = true
+exclude_loopback = true
