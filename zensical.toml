@@ -38,6 +38,10 @@ nav = [
         { "Memory and Caches" = "digital_design/memory_caches.md" },
         { "Arithmetic and DSP" = "digital_design/arithmetic_dsp.md" },
         { "FPGA Architecture, Tools and Power" = "digital_design/fpga_tools_power.md" },
+        { "Buses and Host Interfaces" = "digital_design/buses.md" },
+        { "Networking Datapaths" = "digital_design/networking.md" },
+        { "AES Hardware" = "digital_design/aes.md" },
+        { "Low-Latency Trading Systems" = "digital_design/low_latency_trading.md" },
     ] },
     { "Interviews" = [
         "interviews/index.md",

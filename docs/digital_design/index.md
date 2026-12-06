@@ -21,10 +21,14 @@ A chapter leaves out the sections it doesn't have yet.
 5. [Memory and Caches](./memory_caches.md)
 6. [Arithmetic and DSP](./arithmetic_dsp.md)
 7. [FPGA Architecture, Tools and Power](./fpga_tools_power.md)
+8. [Buses and Host Interfaces](./buses.md)
+9. [Networking Datapaths](./networking.md)
+10. [AES Hardware](./aes.md)
+11. [Low-Latency Trading Systems](./low_latency_trading.md)
 
 ## Credits
 
-- Most of the Depth sections were written when I was studying for the [CPEN 311](https://ece.ubc.ca/courses/cpen-311/) final
+- Most of my old hardware reference, now in the Depth sections of chapters 1–7, started as notes for the [CPEN 311](https://ece.ubc.ca/courses/cpen-311/) final
 
 ## Resources
 
