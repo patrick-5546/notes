@@ -52,7 +52,7 @@ Zensical has its own implementations of popular MkDocs plugins, so they need no 
 
 - [social](https://zensical.org/docs/compatibility/mkdocs/plugins/#social): a card for each page, shown when a link to it is shared
 - [glightbox](https://zensical.org/docs/compatibility/mkdocs/plugins/#glightbox): opens images in a lightbox
-- [redirects](https://zensical.org/docs/setup/redirects/): sends `/reference/mkdocs/`, this page's URL before Zensical, here
+- [redirects](https://zensical.org/docs/setup/redirects/): sends moved pages' old URLs, such as `/reference/mkdocs/`, this page's URL before Zensical, to their new ones
 - [minify](https://zensical.org/docs/compatibility/mkdocs/plugins/#minify): makes the HTML smaller
 - [Search](https://zensical.org/docs/setup/search/), which is always on
 

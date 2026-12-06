@@ -39,6 +39,10 @@ On Windows, use WSL.
 - Indent the content nested in lists, admonitions, and content tabs by four spaces.
 - Define an abbreviation in `includes/abbreviations.md`, which every page gets.
 - Name a page that isn't ready `<name>.draft.md`: `make serve` shows it, and the published site leaves it out.
+- A Digital Design chapter's sections are Essentials, Depth, Key facts, Standard questions, and References, in that order.
+  A chapter leaves out a section it has nothing for.
+- Standard questions name the kinds of questions that interviews ask, at a high level and without answers,
+  so that specific questions and their answers stay out of the site.
 
 ## CI
 

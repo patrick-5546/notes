@@ -196,3 +196,78 @@ Be able to explain concepts in your own words and give examples of you applying 
 - Corner cases
 - Root-cause analysis
 - Parts of a good bug report
+
+## Coding for Hardware Roles
+
+Hardware interviews ask for light coding, mostly bit manipulation and scripting.
+
+### Bit manipulation
+
+- Set, clear, toggle, and test bit `k`: `x | (1 << k)`, `x & ~(1 << k)`, `x ^ (1 << k)`, `(x >> k) & 1`
+- `x & (x - 1)` clears the lowest set bit, and `x & -x` isolates it
+- `x && !(x & (x - 1))` tests for a power of two
+- Count the set bits by clearing the lowest one until none are left, in $O(\text{set bits})$
+    - SystemVerilog's `$countones` counts them
+- Reverse the bits with a shift loop in $O(n)$, or in $O(\log n)$ steps by swapping adjacent bits, then pairs, then
+  nibbles, and so on, with masks (`0x55555555`, `0x33333333`, `0x0F0F0F0F`)
+- XOR cancels pairs: `a ^ a == 0`
+- Counting trailing zeros is a priority encoder: isolate the lowest set bit, then convert one-hot to binary
+
+### Arrays and strings
+
+- Reverse in place with two pointers, in $O(n)$ time and $O(1)$ space
+- Two pointers or a sliding window replace nested loops: $O(n)$, not $O(n^2)$
+- Find the one missing or duplicate value in $1..n$ by XOR-ing the values with $1..n$,
+  or from the difference between their sum and $n(n+1)/2$
+
+### Complexity and pointers
+
+- State the time and space of every approach
+- Call out the step from brute force to optimized, such as hashing or sorting to remove an $O(n^2)$
+- Narrate the edge cases: empty input, overflow, duplicates
+- `p + i` advances `i * sizeof(*p)` bytes
+- Pointer bugs: off-by-one, null dereference, aliasing, use-after-free
+
+### Scripting and parsing
+
+- Python's `re` parses a log, and `subprocess` drives a build
+- Tcl scripts most EDA tools
+- Parse a stream with a state machine, like an RTL FSM
+
+### Concurrency
+
+- A semaphore is a counter guarding $n$ resources
+    - Wait blocks while it's zero, then decrements it
+    - Signal increments it, and wakes a waiter
+- A mutex has an owner, which alone unlocks it; any thread can signal a semaphore
+- A producer and a consumer share a bounded queue, a semaphore each for its empty and full slots, and a mutex:
+  a [FIFO](../../digital_design/cdc_fifos.md) with backpressure
+- Compare-and-swap atomically writes a new value only if the old one is still there
+    - Retrying it in a loop builds a lock-free queue
+    - ABA: the value changes and changes back between the read and the swap, which then wrongly succeeds
+- Spinning wakes fastest but burns cycles; blocking frees the processor but costs context switches
+
+## Standard questions
+
+- Parse a string into a dictionary
+- Partition a list in place, moving one value to the end
+- Simple multithreading, such as two threads alternating
+- How a semaphore works
+- Object-oriented design: inheritance and polymorphism
+    - See [40+ OOPs Interview Questions and Answers](https://web.archive.org/web/20241201171115/https://www.interviewbit.com/oops-interview-questions/)
+- Running statistics over a string's prefixes
+- Compare strings under character shifts (subsequence check)
+- Prune a tree from its leaves, level by level
+- A data structure for a stream of timestamped updates and corrections
+- Evaluate a nested expression string
+- Multiply arbitrarily large numbers given as strings
+- Sort a string's characters
+- Reverse a string in place
+- Find the duplicate or unique value in an array
+- Bit manipulation: check, set, clear, and toggle a bit; count and reverse bits; isolate the lowest set bit
+- Python: data types, lists vs arrays, why NumPy is fast
+- C/C++ and embedded C fundamentals
+    - See [Top Embedded C Interview Questions](https://web.archive.org/web/20260612021224/https://www.interviewbit.com/embedded-c-interview-questions/)
+- Pointer arithmetic, swaps, and aliasing
+- Scripting: parse a log, automate a flow
+- Brainteasers

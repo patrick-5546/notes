@@ -1,7 +1,7 @@
 [project]
 site_name = "Patrick's Notes"
 site_url = "https://patrick-5546.github.io/notes/"
-site_description = "Patrick Creighton's notes on programming: Windows and Linux setup, internship preparation, and references for Git, Unix and more."
+site_description = "Patrick Creighton's notes on programming: Windows and Linux setup, digital design, interview preparation, and references for Git, Unix and more."
 site_author = "Patrick Creighton"
 copyright = 'Dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>'
 
@@ -29,18 +29,25 @@ nav = [
             { "Windows" = "setup/gui/windows-gui.md" },
         ] },
     ] },
-    { "Internship Preparation" = [
-        "internship_prep/index.md",
-        { "Applications" = "internship_prep/applications.md" },
-        { "Interview Preparation" = "internship_prep/interview_prep.md" },
-        { "Hardware Interviews" = [
-            { "Reference" = "internship_prep/hardware/hw_reference.md" },
-            { "Questions" = "internship_prep/hardware/hw_questions.md" },
-        ] },
-        { "Software Interviews" = [
-            { "Reference" = "internship_prep/software/sw_reference.md" },
-            { "Questions" = "internship_prep/software/sw_questions.md" },
-        ] },
+    { "Digital Design" = [
+        "digital_design/index.md",
+        { "Logic and Synthesis" = "digital_design/logic_synthesis.md" },
+        { "SystemVerilog and FSMs" = "digital_design/systemverilog_fsms.md" },
+        { "Timing, Clocks and Reset" = "digital_design/timing_clocks_reset.md" },
+        { "Clock Domain Crossing and FIFOs" = "digital_design/cdc_fifos.md" },
+        { "Memory and Caches" = "digital_design/memory_caches.md" },
+        { "Arithmetic and DSP" = "digital_design/arithmetic_dsp.md" },
+        { "FPGA Architecture, Tools and Power" = "digital_design/fpga_tools_power.md" },
+        { "Buses and Host Interfaces" = "digital_design/buses.md" },
+        { "Networking Datapaths" = "digital_design/networking.md" },
+        { "AES Hardware" = "digital_design/aes.md" },
+        { "Low-Latency Trading Systems" = "digital_design/low_latency_trading.md" },
+    ] },
+    { "Interviews" = [
+        "interviews/index.md",
+        { "Applications" = "interviews/applications.md" },
+        { "Interview Preparation" = "interviews/interview_prep.md" },
+        { "Software" = "interviews/software/sw_reference.md" },
     ] },
     { "Reference" = [
         { "Bookmarks" = "reference/bookmarks.md" },
@@ -150,6 +157,13 @@ name = "Email"
 
 [project.plugins.redirects.redirect_maps]
 "reference/mkdocs.md" = "reference/zensical.md"
+"internship_prep/index.md" = "interviews/index.md"
+"internship_prep/applications.md" = "interviews/applications.md"
+"internship_prep/interview_prep.md" = "interviews/interview_prep.md"
+"internship_prep/hardware/hw_reference.md" = "digital_design/index.md"
+"internship_prep/hardware/hw_questions.md" = "digital_design/index.md"
+"internship_prep/software/sw_reference.md" = "interviews/software/sw_reference.md"
+"internship_prep/software/sw_questions.md" = "interviews/software/sw_reference.md"
 
 [project.plugins.minify]
 minify_html = true
