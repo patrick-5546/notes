@@ -39,7 +39,7 @@
     - **Priority select** → `if/else if`, chained ternary, repeated `=` (last wins) → mux chain; only when you *want* first-match (arbiter)
     - One-hot → priority never fires, collapses to parallel; tell tool with `unique` (e.g. `unique case (sel)` or `unique case (1'b1)`)
         - Output undefined if multiple branches true for `unique case (1'b1)`
-    - Rule of thumb: case = parallel, if/else = priority → mux uses `case`/`in[sel]`, arbiter uses if/else
+    - Rule of thumb: whether the conditions can overlap, not `case` vs `if`, makes it parallel or priority → mux uses `case`/`in[sel]`, arbiter uses if/else
 - Sequential logic: output depends on current inputs and stored state which updates on clock edge
 
     ```verilog
@@ -66,6 +66,7 @@
     - `=` immediate (next line sees new value); `<=` samples RHS now, updates LHS at end of timestep (NBA region) → all flops sample together on edge
     - `=` in `always_ff` → collapses pipeline stages (data ripples through all in 1 clk)
     - `<=` in `always_comb` → reads stale (old) values + extra delta cycle
+        - A variable the block writes isn't in its sensitivity list, so the block doesn't rerun when it updates: the stale value persists
     - Two orthogonal axes: `always_(ff|comb)` = intent-check to synth; `=`/`<=` = sim update scheduling. Pairing is the 90% case, not a language rule
     - Flop inferred when a value must survive across the edge (not from `=` vs `<=`); no guaranteed compiler warning for the swap → rely on lint
         - On both LHS and RHS of equation
@@ -83,19 +84,20 @@
     - `((a & b -[FF]-> x) | c -[FF]-> y) -[FF]-> z`
     - 3 flops, 2 gates
     - 3 cycle latency from a/b to z, 2 cycles from c
-- For a $K$-input LUT, $N$-input combinational logic requires $\lceil (N-1)/(K-1) \rceil$ LUTs
+- For a $K$-input LUT, an $N$-input function that splits into a tree (like AND, OR, XOR) requires $\lceil (N-1)/(K-1) \rceil$ LUTs
     - $K$ inputs for first LUT then chain
     - 1 LUT per output bit
     - Mux: count both data and sel bits as input
     - Worst case for any arbitrary/random function of $N$ inputs
-        - Shannon: $2^{N-K}$, add level to binary tree each time
+        - Shannon: $2^{N-K}$ LUTs plus the mux tree that selects one, add level to binary tree each time
         - Pure lookup table often mapped to BRAM/distRAM instead of LUTs
 - distRAM vs BRAM: [Memory and Caches](./memory_caches.md#key-facts)
 - **Inferred latch**: comb block where a signal isn't assigned on every path (missing `else`/`default`) → tool keeps old value via latch. Fix: default-assign at top or complete all branches
     - Latch = level-sensitive (transparent while en high) vs flop = edge-triggered; flop ≈ 2 latches (master-slave) → ~2x area
     - `always_latch` = intentional latch (self-documenting, no warning); inferred = same HW but accidental in `always_comb`
     - ASIC latch uses: glitch-free clock gating, latch register-files (1/2 area), time-borrowing pipelines
-    - Avoid on FPGA: no native latch → built from LUT-feedback, breaks STA/time-borrowing
+    - Avoid on FPGA: native latch support is vendor-dependent; a latch built from LUT feedback breaks STA/time-borrowing
+        - Xilinx 7-series slices can configure 4 of their 8 storage elements as latches
         - FPGA clock gating: [Timing, Clocks and Reset](./timing_clocks_reset.md#key-facts)
 - Build gates from 2:1 mux: draw truth table, building blocks are `!`, `&`, `|`, write in ternary first
     - `a ^ b = a ? (b ? 0 : 1) : b`

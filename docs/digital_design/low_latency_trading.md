@@ -321,7 +321,7 @@ flowchart LR
 - Path: market data → MAC → market data handling → trading logic → order formatting → TCP stack → output MAC → order entry
     - MAC: unpacks the Ethernet protocols, physical layer → network stream
     - Market data handling: filters out unneeded data, like Ethernet/IPv4/UDP headers and unwanted stocks
-        - Payload structure is firm dependent, but typically the first bytes of the payload tell the structure of the rest of the packet
+        - Payload structure is set by the exchange's feed protocol, but typically the first bytes of the payload tell the structure of the rest of the packet
         - In 4-byte increments: instrument (stock) ID, bid price (single-precision float), number of shares
     - Parsed data goes to both the decision logic and future-prediction algorithms
     - Trading logic: basic algorithms in the FPGA → order

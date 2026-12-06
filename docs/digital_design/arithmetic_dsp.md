@@ -31,7 +31,7 @@ There are several types of carry propagate adders:
 - Delay: $t_{ripple} \approx Nt_{FA}$, where $t_{FA}$ is the delay of a full adder
     - Proportional to N
 - Area: proportional to N
-- FPGAs are optimized for ripple carry adders, so faster than other implementations when $N ≤ 16$
+- FPGAs are optimized for ripple carry adders, so faster than other implementations except for very wide adders
     - FPGAs have a dedicated fast carry chain
 
 *Carry select (less slow):* calculate higher-order bits for both cases of carry-in, then select correct case when carry in is available
@@ -50,7 +50,7 @@ There are several types of carry propagate adders:
         - Flattened, $G_3 + P_3G_2 + P_3P_2G_1 + P_3P_2P_1G_0$ sacrifices width for less depth (delay)
 - $P_i = A_i+B_i$
     - $P_{3:0} = P_3P_2P_1P_0$
-    - XOR form: $P_i = A_i \oplus B_i$; sum $= P \oplus C_{out}$
+    - XOR form: $P_i = A_i \oplus B_i$; sum $S_i = P_i \oplus C_i$, where $C_i$ is the carry into bit $i$
 - $C_{out} = G_{in} + P_{in}C_{in}$
     - $C_2 = G_1 + P_1(G_0 + P_0C_0) = G_1 + P_1G_0 + P_1P_0C_0$: 2 levels of logic, an AND-OR tree
 - Delay of 4-bit adder: $4 t_{PD}$, where $t_{PD}$ is the delay of a single AND/OR gate
@@ -61,21 +61,24 @@ There are several types of carry propagate adders:
 - More relevant for ASICs and very wide adders: can't beat an FPGA's dedicated carry chain
 - Not very scalable, so typical to make a N-bit CLA out of smaller $k$-bit CLAs
     - Typically $k = 4$
-    - Delay: $t_{CLA} = t_{pg} + t_{pg\_block} + \frac{N}{k-1}t_{AND\_OR} + kt_{FA}$
+    - Delay: $t_{CLA} = t_{pg} + t_{pg\_block} + (\frac{N}{k} - 1)t_{AND\_OR} + kt_{FA}$
         - $t_{pg}$: delay to generate all $G_i,P_i$
         - $t_{pg\_block}$: delay to generate all $G_{i:j},P_{i:j}$ for every $k$-bit CLA
         - $t_{AND\_OR}$: delay from $C_{in}$ to $C_{out}$ of the final AND/OR gate in a $k$-bit CLA
-        - $t_{CLA} = 4\log_4(N)t_{PD}$
-            - Proportional to $\log N$
+        - Proportional to $N/k$, as the carry ripples between blocks
+    - Multi-level lookahead (a tree of 4-bit CLAs): $t_{CLA} \approx 4\log_4(N)t_{PD}$, proportional to $\log N$
 
-    ![Untitled](../assets/large_cla.png)
+<figure markdown>
+  ![32-bit CLA with 4-bit CLA blocks](../assets/large_cla.png)
+  <figcaption>32-bit CLA with 4-bit CLA blocks, from Harris and Harris, Digital Design and Computer Architecture</figcaption>
+</figure>
 
 #### Miscellaneous Arithmetic Circuits
 
 - *Subtractor:* take two's complement of second input
 - *Equality comparator:* bitwise XNOR
-- *Less than comparator:* subtractor; last (sign) bit is 1 when A < B
-- *Shift less than:* all 0's, except LSB is result of less than comparator (A < B)
+- *Less than comparator:* subtractor; signed A < B when sign XOR overflow is 1; unsigned A < B when the carry out is 0 (a borrow)
+- *Set less than:* all 0's, except LSB is result of less than comparator (A < B)
 - *Shifters:* arithmetic shifters (`<<<` `>>>`) are the same as logical shifters (`<<` `>>`) except the right arithmetic shift is sign extended
 - *Division:* most complex, always use multi-cycle dividers in practice
 
@@ -84,7 +87,7 @@ There are several types of carry propagate adders:
 Multiplication is a complex operation: avoid if possible
 
 - Add instead of multiply: $7 \times 2 \rightarrow 7 + 7$
-- Shift instead of multiply for powers of 2: $7 \times 2 \rightarrow 7 << 2$
+- Shift instead of multiply for powers of 2: $7 \times 2 \rightarrow 7 << 1$
 - Sums of shifts realize any constant multiply cheaply
     - Write the constant in binary; for each 1, add `x << ind`
     - Optimization: one less than a power of 2 is `(x << top_ind+1) - x`
@@ -97,7 +100,7 @@ Multiplication is a complex operation: avoid if possible
 *Large multiplier:* constructed out of smaller N-bit x N-bit multipliers
 
 - Let $A$ be a $2N$-bit number, with $A_H$ being the upper N bits and $A_L$ being the lower N bits.
-Let $B,B_H,B_L$ be defined a similar matter. Therefore,
+Let $B,B_H,B_L$ be defined in a similar manner. Therefore,
 
     $$
     \begin{gathered}
@@ -186,7 +189,7 @@ Example: write $-58.25_{10}$ in 32-bit floating point
 #### Fixed vs Floating Point
 
 - Fixed: simpler circuitry, smaller, less power consumption, cheaper
-    - Fixed range and resolution ($2^n$); deterministic
+    - Fixed range and resolution ($2^{-n}$ for $n$ fraction bits); deterministic
 - Floating point: higher dynamic range of representable values
     - Not synthesizable unless explicitly accounted for; useful for simulation
         - In hardware, relies on libraries
@@ -199,9 +202,10 @@ Example: write $-58.25_{10}$ in 32-bit floating point
 - $N$ taps → $N$ MACs (parallel) or 1 MAC × $N$ cycles (serial)
 - Pipelined MAC and systolic FIR for throughput
     - With parallel MACs, may need to break the adds into stages, which adds latency but keeps throughput, and may let you hit $F_{max}$
-        - Systolic FIR: register between DSPs to sum the product as it goes along; takes $N$ cycles at the beginning to fill; higher latency but easier to time
+        - Systolic FIR: delay the samples through registers too, and register the partial sums between DSPs; latency grows with $N$, but no high-fanout input, so easier to time
+        - Transposed FIR: broadcast each sample to every DSP, and register only the partial sums; low latency, but the input's fanout can limit $F_{max}$
 - With symmetric coefficients, $h[k] = h[N-1-k]$, pre-adders in DSPs halve the multiplier count
-    - $y[n] = \sum_k h[k] \cdot (x[n-k] + x[n-N+1+k])$
+    - $y[n] = \sum_{k=0}^{N/2-1} h[k] \cdot (x[n-k] + x[n-N+1+k])$ for even $N$; odd $N$ also adds the middle tap
 - If the coefficients are static and nice, maybe use shift-add or CSD instead; but often just use the dedicated logic
 
 ## Key facts
@@ -248,3 +252,7 @@ Example: write $-58.25_{10}$ in 32-bit floating point
     - Choose fixed or floating point for an FPGA datapath
     - Encode a decimal number in IEEE 754 single precision
     - Multiply fixed-point numbers and rescale the result
+
+## References
+
+- David Money Harris and Sarah L. Harris, "Digital Building Blocks", chapter 5 of *Digital Design and Computer Architecture*, Morgan Kaufmann, 2007: the carry-lookahead adder figure and its delay equation

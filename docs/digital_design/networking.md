@@ -34,19 +34,20 @@
 
 - Frame editor: insert / replace / remove headers at line rate
 - Frame parser: examine the first bytes of each packet, select X bytes → classification
-- Frame filter: drop on `err`/bad SOF-EOF, backpressure when nearly full, never emit partial frames (store-and-forward or cut-through with abort)
+- Frame filter: drop on `err`/bad SOF-EOF, backpressure when nearly full, never emit partial frames (store-and-forward; cut-through can only abort and mark the frame bad)
 
 ### Ordering
 
 - Packets arrive in order, work finishes out of order, must egress in arrival order (reorder buffer / sequence tags)
 - Reorder buffer: tag on ingress, slot results by tag, release in order; same pattern as PCIe completions ([Buses and Host Interfaces](buses.md))
-    - RAM indexed by tag, for in order fill; head pointer for in-order retire; backpressure the issue side when full
+    - RAM indexed by tag, for out-of-order fill; head pointer for in-order retire; backpressure the issue side when full
 
 ### PMA and PCS
 
 - PMA: analog serializer and deserializer
 - PCS: [line coding](buses.md#key-facts), comma alignment, elastic buffer (absorbs the difference between the RX-recovered and local fabric clocks)
     - Minimize latency with a shallow or bypassed elastic buffer
+    - 10G Ethernet's PCS uses 64b/66b: a 2-bit sync header (01 for data, 10 for control) + a self-synchronizing scrambler ($x^{58} + x^{39} + 1$); cost 3%
 
 ### Rate Adaptation
 

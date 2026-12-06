@@ -29,8 +29,8 @@
 
 ECC detects or corrects bit flips, to protect BRAM and links: parity vs Hamming vs SECDED.
 
-- Parity (1 bit): XOR over the data → even or odd parity; detects 1 flip, catches any even or odd number of flips; cheapest
-- SECDED ($\lceil \log_2 n \rceil + 2$ check bits for $n$ data bits): corrects 1, detects 2; standard for memories like DRAM and BRAM
+- Parity (1 bit): XOR over the data → even or odd parity; detects any odd number of flips, misses an even number; cheapest
+- SECDED ($r + 1$ check bits for $n$ data bits, with the smallest $r$ where $2^r \geq n + r + 1$): corrects 1, detects 2; standard for memories like DRAM and BRAM
 - CRC: detects an error in a frame; not ECC, which handles an error in a word
     - Requires retransmitting, which adds (variable) latency
     - Better at detecting than parity
@@ -55,7 +55,7 @@ ECC detects or corrects bit flips, to protect BRAM and links: parity vs Hamming 
     - Miss: **write allocate** (fetch the line first) vs write no allocate (write straight to memory)
 - Optimize for AMAT $= \text{hit time} + \text{miss rate} \times \text{miss penalty}$; use multiple levels to balance
 - Variable hit and miss latency is non-deterministic
-- Amdahl's law: speedup = $\frac{1}{(1-a) + \frac{a}{k}}$, where $a$ is the percentage of code sped up by $k$ times
+- Amdahl's law: speedup = $\frac{1}{(1-a) + \frac{a}{k}}$, where $a$ is the fraction of execution time sped up by $k$ times
     - Increasing associativity decreases conflict misses, but decreases performance (specifically lookup and replacement times)
 
 ## Key facts
@@ -79,7 +79,7 @@ ECC detects or corrects bit flips, to protect BRAM and links: parity vs Hamming 
 - BRAM read latency $L$ can be > 1; to pipeline the reads:
     - Shift register for valid and metadata
     - Backpressure: size the output FIFO as in [Clock Domain Crossing and FIFOs](./cdc_fifos.md#key-facts)
-- URAM: large 288 Kb hard block, but fixed width, single clock, and dual-port with port B only having half the clock cycle to meet timing
+- URAM: large 288 Kb hard block, but fixed width, single clock, and dual-port by doing port A's operation then port B's in each cycle (B reads A's write; B's write wins)
 
 ## Standard questions
 

@@ -74,7 +74,7 @@ $$
                     - Cummings' style #2 → async pointer comparison + async flag assert/sync deassert; harder CDC/STA, specialized use
     - Multi-bit counter/pointer → **Gray code** (1 bit changes at a time, multiple causes skew)
         - src: convert bin to gray `bin <= bin + 1'b1; gray <= (bin + 1'b1) ^ ((bin + 1'b1) >> 1)`
-        - dest: 2-FF sync gray then convert gray to bin `bin[i] = bin[i+1] ^ gray[i]`
+        - dest: 2-FF sync gray then convert gray to bin `bin[MSB] = gray[MSB]`, then `bin[i] = bin[i+1] ^ gray[i]`
         - Has to increment by ±1
     - Bus / data → req/ack handshake or async FIFO
         - req/ack handshake: keep data stable for entire req/ack handshake (MCP)
@@ -93,7 +93,7 @@ $$
 - MTBF
     - Higher clock and data-toggle rates → lower MTBF
     - 2-FF synchronizer so that first flop's output gets a full cycle to settle before second flop samples it → minimize arrival time, maximize slack
-    - Resolution time of $N$-FF synchronizer is $(N-1)T_{clk} - T_{setup}$
+    - Resolution time of $N$-FF synchronizer is the sum of each stage's slack: $\approx (N-1)(T_{clk} - T_{clk2q} - T_{setup})$
 - Buffer sizing: rate mismatch
     - Depth = peak backlog = accumulated (in − drain) over the window producer outruns consumer
     - Idle-N (consumer stalls $N$ cyc): $D = xN$ (drain stops) or $D = (x - y)N$ (drain partial)

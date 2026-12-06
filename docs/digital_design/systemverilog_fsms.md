@@ -16,9 +16,9 @@
 ### SystemVerilog
 
 - Types of modules
-    - Behavioral: describe what module does (gate level)
+    - Behavioral: describe what module does
     - Structural: describe how it is built from simpler modules (instantiates other modules)
-- Unlike regular Verilog, SystemVerilog supports OOP and generate statements
+- Unlike regular Verilog, SystemVerilog supports OOP; Verilog-2001 already has generate statements
     - Generate statements are for readability; they don’t change hardware implementation
 
 ## Key facts
@@ -29,7 +29,7 @@
             - Driven by continuous assignment with `assign` or gates/module ports, otherwise it goes to `z` (high-impedance)
         - `logic`/`reg` (variable) retains last assigned value, can be driven procedurally; one drive
     - `always_(ff|comb|latch)` adds checking for these constructs, SV only
-        - `always_comb` errors if it infers latch or flop
+        - `always_comb` warns if it infers latch or flop
     - `enum` states, SV only: `typedef enum logic [1:0] {IDLE, WRITE, READ} state_t;`
         - Automatically assigns number incrementing by 1 starting at 0
         - Waveforms show state names
@@ -71,8 +71,8 @@
             ```
 
             - `generate`/`endgenerate` wrapper implied if using `genvar` variable, but best practice to include
-            - Each iteration must be independent
-- **Moore vs Mealy**: Moore output = f(state) only (registered-ish, glitch-free, +1 state for latency); Mealy output = f(state, input) (fewer states, faster reaction, can glitch). Pick Moore when you need clean/registered outputs, Mealy when latency-critical.
+            - Iterations are parallel copies, but can chain through genvar-indexed nets, like a ripple adder's carry `c[i]` → `c[i+1]`
+- **Moore vs Mealy**: Moore output = f(state) only (registered-ish, +1 state for latency); Mealy output = f(state, input) (fewer states, faster reaction, can glitch). Pick Moore when you need clean/registered outputs, Mealy when latency-critical.
     - Moore is subset of Mealy where inputs are ignored
     - Moore outputs can still glitch on state bits if not gray code
 - **FSM hygiene**: default-assign outputs + `next_state` to avoid latches; glitch-free outputs: [Glitches in FSMs](./timing_clocks_reset.md#glitches-in-fsms).
@@ -82,7 +82,7 @@
     typedef enum logic [1:0] {IDLE, S1, S2} state_t;
     state_t state, next_state;
 
-    always_ff (@posedge clk) begin
+    always_ff @(posedge clk) begin
         if (rst) state <= IDLE;
         else state <= next_state;
     end
@@ -109,7 +109,7 @@
 - SV best practices
     - Use `case inside` instead of `casex`/`casez` as wildcards only apply to case items, not expressions
         - `x` on the case expression matches anything
-        - `casez` doesn't support ranges like `[16'h0000:16'h0FFFE]` for when ranges are bit-aligned
+        - `casez` only matches bit-aligned ranges, with wildcards like `16'h0???`; `case inside` also takes any range like `[16'h0000:16'h0FFE]`
     - Use `unique`/`priority` case instead of `full`/`parallel`, runtime sim check so sim and synth stays consistent
         - `unique` is `full` and `parallel`; `priority` is just `full`
         - `unique` is only 1 case matches, `priority` is defined behavior for at least 1

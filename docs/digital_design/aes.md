@@ -2,8 +2,8 @@
 
 ## Essentials
 
-- **Round structure**: `AddRoundKey` → (`SubBytes`, `ShiftRows`, `MixColumns`) × $N_r$; 10/12/14 rounds for 128/192/256-bit keys
-- **SubBytes (S-box)**: 256-entry byte LUT → maps well to BRAM/LUT ROM, or compute in $GF(2^8)$ (inverse + affine) to save memory / resist timing attacks
+- **Round structure**: `AddRoundKey` → (`SubBytes`, `ShiftRows`, `MixColumns`, `AddRoundKey`) × ($N_r - 1$) → `SubBytes`, `ShiftRows`, `AddRoundKey`; 10/12/14 rounds for 128/192/256-bit keys
+- **SubBytes (S-box)**: 256-entry byte LUT → maps well to BRAM/LUT ROM, or compute in $GF(2^8)$ (inverse + affine) to save memory / mask it against power analysis
 - **ShiftRows**: pure wiring/byte permutation (free in HW)
 - **MixColumns**: $GF(2^8)$ matrix multiply → `xtime` (`<<1` + conditional `0x1B` reduce) + XORs
 - **AddRoundKey**: XOR

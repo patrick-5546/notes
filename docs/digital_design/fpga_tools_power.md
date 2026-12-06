@@ -14,13 +14,13 @@
 
 <figure markdown>
   ![FPGA Pictures](../assets/fpga_pics.png)
-  <figcaption>(Left) FPGA Design Process; (Right) 3-Input LUT</figcaption>
+  <figcaption>(Left) FPGA Design Process; (Right) Logic Block: 3-Input LUT and FF</figcaption>
 </figure>
 
 1. **Synthesis:** break logic into LUTs
     - RTL → netlist of device primitives + timing constraints
         - FPGA primitives: LUTs, FFs, memory → distRAM/BRAM, arithmetic → DSP, carry-chains
-    - A $n$-input LUT can make any $n$-input function, combinational or sequential
+    - A $n$-input LUT can make any $n$-input combinational function; sequential logic needs the FF
         - It's a $2^n \times 1$ SRAM and a mux
         - Usually 4–6 inputs
         - FFs pair with LUTs in a slice
@@ -28,7 +28,7 @@
 2. **Mapping/placing:** place LUTs into CLBs such that
     - Connected LUTs are close to each other
     - Critical path is approximately minimized
-    - Map: group LUTs + FFs into slices/CLBs; decide what goes in BRAM vs distRAM
+    - Map: group LUTs + FFs into slices/CLBs
     - Place: assign each packed primitive to a physical location
 3. **Routing:** connecting logic blocks together
     - Uses programmable switches: NMOS acts as conductor when the configuration bit (part of bitstream) is 1, connecting the tracks
@@ -68,8 +68,9 @@ ILA or SignalTap (embedded logic analyzer), VIO or ISSP: a last resort vs catchi
 ### Event-Driven vs Cycle-Based Simulators
 
 - **Event-driven** (Questa, VCS, Xcelium): event queue, evaluates on signal change → 4-state (0, 1, X, Z), full timing, SystemVerilog and UVM, gate level with SDF; slow; sign-off verification
-- **Cycle-based** (Verilator): RTL → C++, one settled evaluation per edge, dependency-sorted → 2-state, no delays, glitches or X; 10–100× faster; synthesizable subset, C++ testbench; free, used in CI
+- **Cycle-based** (Verilator): RTL → C++, one settled evaluation per edge, dependency-sorted → 2-state, no glitches or X; 10–100× faster; synthesizable subset, C++ testbench; free, used in CI
     - Slower if it can't prove the dependency graph is acyclic: it schedules statically at compile time and treats a whole signal, vector or array as one node, so it iteratively re-evaluates until settled
+    - Verilator 5's `--timing` adds delays, event controls, `wait` and `fork`, so a SystemVerilog testbench can drive it without C++ (`--main`)
 - **Stratified queue** (per time step, in order): Active (blocking, combinational) → Inactive (`#0`) → **NBA** (apply `<=`) → Observed (assertions) → Reactive (testbench) → Postponed (`$strobe`)
     - How `<=` uses the NBA region: [Logic and Synthesis](./logic_synthesis.md#key-facts)
     - Within a region, the order is arbitrary: blocking assignments to the same signal race
