@@ -9,6 +9,8 @@
 *[DFFs]: Delay Flip Flops
 *[DRAM]: Dynamic Random Access Memory
 *[DSA]: Data Structures and Algorithms
+*[DSP]: Digital Signal Processing
+*[FIFOs]: First-In, First-Out buffers
 *[FPGA]: Field Programmable Gate Array
 *[FPGAs]: Field Programmable Gate Arrays
 *[FSM]: Finite State Machine

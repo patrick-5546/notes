@@ -97,7 +97,7 @@ Places where you can find past/common interview questions include:
 - Reddit
 - LeetCode
 - Cracking the Coding Interview
-- My hardware and software Reference and Questions pages briefly go over the content covered and questions asked in my past interviews
+- My [Digital Design](../digital_design/index.md) book and [software reference](./software/sw_reference.md) briefly go over the content covered and questions asked in my past interviews
     - They are intended as a way to review and gauge your knowledge rather than to learn new topics
 
 ## After the interview
