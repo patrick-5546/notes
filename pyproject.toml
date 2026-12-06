@@ -36,6 +36,8 @@ extend-exclude = ["uv.lock"]
 [tool.typos.default.extend-words]
 # NeetCode, a coding interview resource.
 Neet = "Neet"
+# Synopsys, an EDA company.
+Synopsys = "Synopsys"
 
 [dependency-groups]
 dev = [
