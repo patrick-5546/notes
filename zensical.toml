@@ -43,10 +43,7 @@ nav = [
         "interviews/index.md",
         { "Applications" = "interviews/applications.md" },
         { "Interview Preparation" = "interviews/interview_prep.md" },
-        { "Software Interviews" = [
-            { "Reference" = "interviews/software/sw_reference.md" },
-            { "Questions" = "interviews/software/sw_questions.md" },
-        ] },
+        { "Software" = "interviews/software/sw_reference.md" },
     ] },
     { "Reference" = [
         { "Bookmarks" = "reference/bookmarks.md" },
@@ -162,7 +159,7 @@ name = "Email"
 "internship_prep/hardware/hw_reference.md" = "digital_design/index.md"
 "internship_prep/hardware/hw_questions.md" = "digital_design/index.md"
 "internship_prep/software/sw_reference.md" = "interviews/software/sw_reference.md"
-"internship_prep/software/sw_questions.md" = "interviews/software/sw_questions.md"
+"internship_prep/software/sw_questions.md" = "interviews/software/sw_reference.md"
 
 [project.plugins.minify]
 minify_html = true

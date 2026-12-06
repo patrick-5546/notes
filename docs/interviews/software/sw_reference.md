@@ -196,3 +196,22 @@ Be able to explain concepts in your own words and give examples of you applying 
 - Corner cases
 - Root-cause analysis
 - Parts of a good bug report
+
+## Standard questions
+
+- Parse a string into a dictionary
+- Partition a list in place, moving one value to the end
+- Simple multithreading, such as two threads alternating
+- Object-oriented design: inheritance and polymorphism
+    - See [40+ OOPs Interview Questions and Answers](https://web.archive.org/web/20241201171115/https://www.interviewbit.com/oops-interview-questions/)
+- Running statistics over a string's prefixes
+- Compare strings under character shifts (subsequence check)
+- Prune a tree from its leaves, level by level
+- A data structure for a stream of timestamped updates and corrections
+- Evaluate a nested expression string
+- Multiply arbitrarily large numbers given as strings
+- Sort a string's characters
+- Bit manipulation: check, set, clear, and toggle a bit
+- Python: data types, lists vs arrays, why NumPy is fast
+- C/C++ and embedded C fundamentals
+    - See [Top Embedded C Interview Questions](https://web.archive.org/web/20260612021224/https://www.interviewbit.com/embedded-c-interview-questions/)
