@@ -1,7 +1,7 @@
 [project]
 site_name = "Patrick's Notes"
 site_url = "https://patrick-5546.github.io/notes/"
-site_description = "Patrick Creighton's notes on programming: Windows and Linux setup, internship preparation, and references for Git, Unix and more."
+site_description = "Patrick Creighton's notes on programming: Windows and Linux setup, interview preparation, and references for Git, Unix and more."
 site_author = "Patrick Creighton"
 copyright = 'Dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>'
 
@@ -29,17 +29,17 @@ nav = [
             { "Windows" = "setup/gui/windows-gui.md" },
         ] },
     ] },
-    { "Internship Preparation" = [
-        "internship_prep/index.md",
-        { "Applications" = "internship_prep/applications.md" },
-        { "Interview Preparation" = "internship_prep/interview_prep.md" },
+    { "Interviews" = [
+        "interviews/index.md",
+        { "Applications" = "interviews/applications.md" },
+        { "Interview Preparation" = "interviews/interview_prep.md" },
         { "Hardware Interviews" = [
-            { "Reference" = "internship_prep/hardware/hw_reference.md" },
-            { "Questions" = "internship_prep/hardware/hw_questions.md" },
+            { "Reference" = "interviews/hardware/hw_reference.md" },
+            { "Questions" = "interviews/hardware/hw_questions.md" },
         ] },
         { "Software Interviews" = [
-            { "Reference" = "internship_prep/software/sw_reference.md" },
-            { "Questions" = "internship_prep/software/sw_questions.md" },
+            { "Reference" = "interviews/software/sw_reference.md" },
+            { "Questions" = "interviews/software/sw_questions.md" },
         ] },
     ] },
     { "Reference" = [
@@ -150,6 +150,13 @@ name = "Email"
 
 [project.plugins.redirects.redirect_maps]
 "reference/mkdocs.md" = "reference/zensical.md"
+"internship_prep/index.md" = "interviews/index.md"
+"internship_prep/applications.md" = "interviews/applications.md"
+"internship_prep/interview_prep.md" = "interviews/interview_prep.md"
+"internship_prep/hardware/hw_reference.md" = "interviews/hardware/hw_reference.md"
+"internship_prep/hardware/hw_questions.md" = "interviews/hardware/hw_questions.md"
+"internship_prep/software/sw_reference.md" = "interviews/software/sw_reference.md"
+"internship_prep/software/sw_questions.md" = "interviews/software/sw_questions.md"
 
 [project.plugins.minify]
 minify_html = true

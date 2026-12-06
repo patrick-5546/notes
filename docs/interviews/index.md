@@ -1,4 +1,4 @@
-# Internship Preparation Process
+# Interviews
 
 My notes on how to efficiently apply for internships and prepare for interviews,
 as well as topics covered in interviews that I have done.
