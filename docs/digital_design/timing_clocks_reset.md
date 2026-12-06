@@ -1,6 +1,24 @@
 # Timing, Clocks and Reset
 
+## Essentials
+
+- **Setup & hold**: definitions; what a violation does
+- **STA equations** for setup and hold, with skew
+- **Critical path → max clock frequency**; identify it from a schematic
+- **Pipelining / retiming**: how it trades latency for Fmax
+- **Fixing hold violations**
+- **Clock skew (positive vs negative) + jitter**: effect on the setup/hold inequalities
+- **RDC fundamentals**: what a reset-domain crossing is, how it fails, basic fixes
+- Build a reset/enable DFF from a plain DFF
+
 ## Depth
+
+- **Clock distribution / propagation**: H-tree, global/dedicated routing, why skew happens; **PLL/MMCM** (deskew, multiply/divide, phase)
+- **Reset strategy**: sync vs async reset; **async-assert / sync-deassert** reset synchronizer; reset distribution/propagation; recovery/removal timing
+- Reset gotcha: signals missing from the reset branch → unintended clock-enable / mux
+- **RDC failure modes & signoff**: reset sequencing/order dependencies; reset reconvergence; crossings where only one endpoint resets; isolation, handshake, and reset-acknowledgement mitigations; distinguish RDC from CDC; structural/static RDC analysis and justified waivers
+- **Clock-frequency dividers** (÷2 toggle FF, ÷N counters) + clock gating (AND/OR-gate vs latch-based); power side in [FPGA Architecture, Tools and Power](./fpga_tools_power.md)
+- **Latency optimization** (HFT): trading optimizes latency above all; compare two designs' latency; whether a wider bus helps or hurts; parallelism; high-frequency (>600 MHz) fabric; XCVR / Pblock floorplanning
 
 ### Timing
 
@@ -25,9 +43,13 @@ $$
 T_{\text{clk}} \geq T_{\text{clk2qMax}} + T_{\text{combinationalMax}} + T_{\text{setup}}
 $$
 
+- With clock skew, the right side gains a $\text{skew}_{\text{setup}}$ term
 - Setup violation causes metastability
+    - Constrains Fmax: when data arrives too late, new value is missed → capture old/metastable value
     - Fix by slowing down clock or moving registers around to reduce length of critical path
         - For example, pipelining, which is best when critical path is much longer than other paths)
+            - Pipeline: insert new flop stage(s) at the cost of more cycles, but increased Fmax may cause it to be a wash
+    - Or restructure: reduce logic levels, shorten logic
 
 ##### Hold Time
 
@@ -37,9 +59,14 @@ $$
 T_{\text{clk2qMin}} + T_{\text{combinationalMin}} \geq T_{\text{hold}}
 $$
 
+- With clock skew, the right side gains a $\text{skew}_{\text{hold}}$ term
 - Hold time violation causes data loss
+    - Functional bug: when data changes too soon, current value is lost → capture next/metastable value
     - Could be caused by clock skew
+    - Other causes: improperly constrained CDC path, or SLR crossing that fails timing (use Laguna crossing registers)
     - Fix by increasing gate/DFF delays or adding buffers to data path or earlier clock paths
+        - Lengthen short paths: rebalance logic
+        - Decrease skew: clock-path fix (reshape clock tree)
         - Cannot be fixed by increasing clock period
 
 #### Glitches
@@ -77,7 +104,7 @@ Time when it actually happens vs when it must happen (positive slack is when it 
 
 - Setup: $T_{\text{required}} - T_{\text{arrival}}$
 - Hold: $T_{\text{arrival}} - T_{\text{required}}$
-- $T_{\text{required}}$: clock path
+- $T_{\text{required}}$: clock path (clock, setup, hold, skew)
     - Reg2reg and input2reg: $T_{clk} + T_{setup}$
     - Reg2output: unconstrained
 - $T_{\text{arrival}}$: data path
@@ -89,6 +116,7 @@ Reference: [Setup and hold slack](https://asic-soc.blogspot.com/2013/08/setup-an
 #### Practical Issues
 
 - Retiming in pipelining: move combinational logic from one side of DFF to another to balance the critical path length of each stage
+    - Tools can do this automatically
 - Clock skew: clock edge arrives at different components at different times (might be due to the difference in path lengths)
     - Implications
         - change in $F_{max}$: changes setup time
@@ -101,9 +129,103 @@ Reference: [Setup and hold slack](https://asic-soc.blogspot.com/2013/08/setup-an
     - Motivation: usually there is clock skew between the input and output clocks of a clock divider/multiplier, and routing a generated clock is unpredictable
     - Can even generate output clocks with the same phase as input clock
 
+## Key facts
+
+- Clock uncertainty
+    - $T_{skew} = t_{capture} - t_{launch} \geq 0$ means capture clock arrives later than launch
+        - Positive skew helps setup but hurts hold (and vice versa)
+    - Jitter: clock edge uncertainty; erodes setup (2 edges), hold mostly immune (same edge)
+- Slew: transition time of a signal edge; slow slew degrades effective setup/hold and raises metastability
+- Clock distribution / propagation: minimal skew with high fan-out
+    - Clock mesh: dense mesh of shorted wires with multiple drivers
+        - Lower skew but higher power than H-trees
+    - Skew still nonzero because of unequal buffer/wire delays along different branches, like from OCV/PVT
+    - PLL/MMCM: clock generator/conditioner
+        - Deskew: feedback loop aligns output clock's edge back to reference, cleans jitter
+        - Multiply/divide: synthesize new frequencies from one reference
+        - Phase shift: produces edges at controlled phase offset
+    - Clock buffers re-drive/strengthen the clock
+- RDC: signal crossing between blocks with independently controlled resets
+    - Two blocks may share a clock but still be different reset domains, two blocks may also have both CDC and RDC
+    - Typical failure: source resets while destination remains active
+        - Can change source outputs asynchronously to the destination
+        - Destination samples that transition near clock edge, causing metastability, invalid data, or broken protocol state
+    - Basic fixes:
+        - For simple qualified data, hold output valids/enables low until initialization is complete; destination ignores payload while invalid
+        - For unsafe combinational/control paths, clamp crossing while either endpoint is unavailable
+            - Needed when outputs are not trustworthy or data isn't qualified
+            - `safe_data = (src_init_done_sync && dst_init_done) ? source_data : '0`; sync if in different clock domains
+        - For stateful interfaces, restart or flush outstanding state; coordinate resumption if needed
+            - Restart: discard outstanding state and return to idle
+            - Flush: invalidate queued/partial transactions, discard late responses using transaction/epoch IDs
+            - Lifecycle coordination: exchange synchronized `init_done` to resume when both sides are initialized
+                - If one domain must trigger reset/flush in another, add `flush_req`; `init_done` rising can acknowledge completion
+        - For async FIFO, normally reset both pointer domains coherently
+            - Independent reset: gate reads/writes, command both pointer domains to reinitialize, synchronize `(wr|rd)_init_done`, then resume
+    - Failure modes / mitigations:
+        - Sequencing: don't assume reset/startup order; gate dependent logic until required domains are initialized
+        - Reconvergence: independently reset signals recombine and briefly form an invalid value as domains recover at different times
+            - Fix: qualify/register the combined result, coordinate readiness, or reset related state together
+    - Signoff: static RDC tools find unsafe crossings, reset release, and reconvergence
+        - Review mitigations; waive only with a verified guarantee such as resets always operating together
+- Reset strategy: assert async (works with no clock), deassert synchronously (avoids metastable release across flops) with a reset synchronizer (2 FFs)
+    - Sync: needs clock, uses flop's data path (reset muxed into the D input), reset pulse narrower than a clk is missed
+    - Async: separate reset pin bypasses the data path; needs recovery (setup) / removal (hold) checks on de-assertion to prevent metastability
+    - Like clock, high fan-out so often distributed on dedicated global routing
+    - ASIC: async reset to init before clock stabilizes
+    - FPGA: prefer sync/no reset for better timing and tool behavior
+        - Hard blocks like SRLs, BRAM, DSP48 slices don't support async reset
+        - Power-up reset done via GSR (global set/reset)
+- Clock dividers
+    - ÷2 toggle flop: `q <= ~q`; chain $N$ toggle FFs → ÷$2^N$ (ripple counter)
+    - ÷N counters: counter 0...N-1, wrap, and derive the output
+        - Use this to generate clock enable: high for one cycle every N, `tick = (cnt == N-1)`
+        - Don't want to generate clock yourself, use PLL or clock gate, to keep everything in one clock domain, use dedicated global clock routing (better skew/slew), and avoid glitches
+    - True 50% duty cycle for odd N needs a second flop on negedge
+- Clock gating
+    - Latch `en` to prevent glitches (short pulses): `if (!clk) en_l <= en;`
+    - `en_l & clk`: when flops clock on posedge
+    - `en_l_n | clk`: when flops clock on negedge
+    - Not built by hand, hardened blocks for this: BUFGCE for FPGA, ICG for ASIC, often infers from functional enabling `if (en)`
+- Latency optimization: # cycles × period
+    - Minimize pipeline stages on critical (tick-to-trade) path
+    - Wider bus helps latency by reducing cycle count
+    - Reduce # cycles until Fmax drops enough to cancel gains
+    - High-frequency fabric: run hot path as fast as possible, sometimes cycles can't be reduced
+    - Bypass / cut-through: start acting on a packet before it's fully received; parse header on the fly
+    - Ethernet transceivers: run in low-latency configs
+    - Floorplanning / Pblocks: place hot logic close together and near I/O transceivers to cut routing delay
+- Clock domains
+    - Higher frequency makes it harder to time and increases power consumption, but improves performance
+    - I/O may recover or require their own reference clocks
+    - Adding clock domains adds synchronization complexity and latency
+
 ## Standard questions
 
 - Causes and fixes for setup and hold time violations
+    - Why slowing the clock fixes setup violations but not hold violations
 - Setup and hold slack
+- Find a circuit's critical path and maximum clock frequency
+- Pipeline a path that fails timing, and the latency it adds
+- Retiming and useful skew
+- How process, voltage, temperature and on-chip variation affect timing analysis
+- Timing constraints for I/O paths, generated clocks and asynchronous clocks
 - Clock jitter, skew
+- Clock-tree synthesis: goals, tradeoffs, and keeping skew low
+- Design a clock divider for even and odd ratios, and when to use a clock enable instead
+- Gate a clock without glitches
+- Generate a periodic pulse from a clock of known frequency, including non-integer ratios
+- Generate a given output waveform from one or more clocks
 - Create a DFF with reset from a regular DFF
+- Synchronous vs asynchronous reset, and which flops need a reset
+- Design a reset synchronizer and a reset distribution network
+- Reset-domain crossings: how they fail and how to prevent it
+- Compare two designs' latency, and reduce it
+- Choose a datapath width for latency, throughput and area
+- Very high FPGA clock rates: what limits them, and the role of floorplanning
+
+## References
+
+- Mohit Arora, "Clocks and Resets", chapter 2 of *The Art of Hardware Architecture: Design Methods and Techniques for Digital Circuits*, Springer, 2012
+- Clifford E. Cummings and Don Mills, "Synchronous Resets? Asynchronous Resets? I am so confused! How will I ever know which to use?", SNUG San Jose, 2002
+- Clifford E. Cummings, Don Mills and Steve Golson, "Asynchronous & Synchronous Reset Design Techniques - Part Deux", SNUG Boston, 2003
