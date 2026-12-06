@@ -34,6 +34,7 @@ In economic terms, my strategy has a high upfront cost, but minimal recurring co
 - Shorten resume by cutting experiences: consider relevance to the position and similarity to other experiences
     - Can put everything on LinkedIn and link to your profile in the resume
     - Can have multiple resumes for different types of jobs (e.g., software, firmware, hardware)
+        - Keeping the resume as code, such as [RenderCV](https://github.com/rendercv/rendercv)'s YAML, makes each variant cheap
 - Lengthen resume by padding experiences: consider mentioning transferable soft skills
     - For example, Agile methodologies, proactive/self-motivated nature, leadership, communication, documentation
 - If you don't have many relevant experiences, considering adding sections on work/volunteer experience and non-technical interests to differentiate yourself from other applicants
@@ -119,3 +120,13 @@ or revise my resume and cover letter to strengthen those areas.
 | Embedded Systems Engineer | Intel   | 01/11/21             | Hardware           | Verilog, Linux, C/C++, Python | 37           | 20%          | Rejected | Need more relevant experience |
 
 I recommend creating this tracker using a software like Notion or Excel so that you can sort by column.
+
+### Keep a folder per company
+
+Alongside the tracker, I keep a private folder for each company with:
+
+- The job description, saved when applying, since postings disappear
+- The timeline of the process
+- My notes from each call
+- My prep for its interviews
+- My [debrief](interview_prep.md#analyze-results) of each interview

@@ -1,7 +1,7 @@
 # Interviews
 
-My notes on how to efficiently apply for internships and prepare for interviews,
-as well as topics covered in interviews that I have done.
+My notes on how to efficiently apply for internships and full-time roles, in hardware and software,
+and prepare for interviews, as well as topics covered in interviews that I have done.
 It is intended to be more of a supplementary than comprehensive resource,
 perhaps giving you a couple ideas on how to improve your own preparation process.
 The hardware interview topics are in the [Digital Design](../digital_design/index.md) book.
