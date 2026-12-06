@@ -189,6 +189,7 @@ Example: write $-58.25_{10}$ in 32-bit floating point
     - Fixed range and resolution ($2^n$); deterministic
 - Floating point: higher dynamic range of representable values
     - Not synthesizable unless explicitly accounted for; useful for simulation
+        - In hardware, relies on libraries
     - Relative precision, but high area, power and latency
     - Each operation: align exponents, operate, normalize, round, handle special cases
 

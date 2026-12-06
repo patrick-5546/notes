@@ -13,7 +13,7 @@
 
 - Writes are posted: fire-and-forget, no completion
 - Reads are non-posted: request → completion TLP returns the data, full round-trip latency
-    - Hide the latency with many outstanding reads; completions may return out of order
+    - Hide the latency with many [outstanding reads](cdc_fifos.md#key-facts); completions may return out of order
 
 ### PCIe Ordering
 
@@ -36,7 +36,7 @@ How an FPGA talks to the outside world:
 - SPI: read the bitstream from flash at power-up
 - I2C: read temperature/voltage/power sensors; housekeeping
 - UART: debug console
-- JTAG: download the bitstream into the FPGA; watch internal signals for on-chip debugging
+- JTAG: download the bitstream into the FPGA; watch internal signals for [on-chip debugging](fpga_tools_power.md#on-chip-debug)
 
 ## Key facts
 
@@ -78,7 +78,6 @@ How an FPGA talks to the outside world:
 - Explain line coding and scrambling on serial links
 - Contrast posted and non-posted PCIe transactions and their latency
 - State PCIe's ordering rules and why they exist
-- Sustain PCIe read bandwidth with enough outstanding reads
 - Name the low-speed interfaces an FPGA uses, and their roles
 
 ## References

@@ -4,7 +4,7 @@
 
 - **Ethernet + OSI**: frame structure: preamble/SFD → destination MAC → source MAC → ethertype/length → payload → FCS (CRC32); MAC vs PHY (PMA/PCS); 10G is the HFT floor
 - **Frame delivery types**: unicast, multicast, broadcast
-- **TCP vs UDP**: connection vs connectionless; seq/ack/retransmit; TCP header ≥ 20 B, UDP header 8 B; HFT market data = UDP multicast
+- **TCP vs UDP**: connection vs connectionless; seq/ack/retransmit; TCP header ≥ 20 B, UDP header 8 B; market data: [Low-Latency Trading Systems](low_latency_trading.md#market-data-ingestion)
 - **Packet parsing in fabric**: examine header bytes → classify/route; do it at line rate, not in SW
 - **FIX protocol**: order entry ingress/egress (application layer)
 
@@ -42,6 +42,12 @@
 - Reorder buffer: tag on ingress, slot results by tag, release in order; same pattern as PCIe completions ([Buses and Host Interfaces](buses.md))
     - RAM indexed by tag, for in order fill; head pointer for in-order retire; backpressure the issue side when full
 
+### PMA and PCS
+
+- PMA: analog serializer and deserializer
+- PCS: [line coding](buses.md#key-facts), comma alignment, elastic buffer (absorbs the difference between the RX-recovered and local fabric clocks)
+    - Minimize latency with a shallow or bypassed elastic buffer
+
 ### Rate Adaptation
 
 - NICs with slightly different clocks → variable inter-frame gap (IFG)
@@ -66,19 +72,21 @@
     - Broadcast: `FF:FF:FF:FF:FF:FF`; every port in the L2 domain (used for ARP)
 - TCP: reliable, but higher, variable latency because of retransmits
 - UDP: connectionless, smaller header → low, deterministic latency, but can drop packets
-    - Gap recovery for market data: [Low-Latency Trading Systems](low_latency_trading.md)
-- To minimize latency, parse a packet as its bytes arrive, and start forwarding ASAP
+    - Gap recovery for market data: [Low-Latency Trading Systems](low_latency_trading.md#market-data-ingestion)
+- Cut-through: to minimize latency, parse a packet as its bytes arrive, and start forwarding ASAP
 - FIX: messaging protocol for order entry/execution back to the exchange; uses TCP, ordered
 
 ## Standard questions
 
 - Describe the Ethernet frame and the layers between the fabric and the wire
+- Describe the parts of a serial transceiver
 - Explain unicast, multicast, and broadcast delivery on a switched network
 - Compare TCP and UDP for latency and reliability
 - Turn a byte stream of commands into register or memory accesses
 - Compute line rate versus packet rate for minimum-size frames
 - Organize input queues to avoid head-of-line blocking
 - Choose admission and drop policies for lossless and lossy traffic
+- Design a round-robin arbiter
 - Compare arbitration schemes (fixed priority, round robin, weighted, deficit) for fairness and starvation
 - Build wide priority and round-robin selectors that meet timing
 - Edit the headers of streaming packets at line rate

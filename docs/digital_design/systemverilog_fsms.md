@@ -5,7 +5,7 @@
 - SV vs Verilog: `logic`, `always_ff`/`always_comb`/`always_latch`, `enum` states, packed/unpacked, `for`-loops as generate/unroll
 - **FSM design**: Moore vs Mealy, one-hot vs binary encoding, the 3 blocks (state reg / next-state comb / output comb)
 - Write a clean FSM from vague requirements (sketch states → transitions → outputs → Verilog)
-- **Mental synthesis**: read RTL, state what hardware it infers (e.g., comparators, priority encoders, flops, reduction logic)
+- **Mental synthesis**: [Logic and Synthesis](./logic_synthesis.md#essentials)
 - Common patterns: sequence/pattern detector, divisibility tracker
     - Handshake: ready/valid + skid buffer (registered `s_ready`, 2-slot, lossless backpressure)
 
@@ -75,7 +75,7 @@
 - **Moore vs Mealy**: Moore output = f(state) only (registered-ish, glitch-free, +1 state for latency); Mealy output = f(state, input) (fewer states, faster reaction, can glitch). Pick Moore when you need clean/registered outputs, Mealy when latency-critical.
     - Moore is subset of Mealy where inputs are ignored
     - Moore outputs can still glitch on state bits if not gray code
-- **FSM hygiene**: default-assign outputs + `next_state` to avoid latches; register outputs if you need them glitch-free.
+- **FSM hygiene**: default-assign outputs + `next_state` to avoid latches; glitch-free outputs: [Glitches in FSMs](./timing_clocks_reset.md#glitches-in-fsms).
     - Could add default case to `next_state` logic for illegal state recovery or to not error on `unique case`
 
     ```verilog
@@ -124,7 +124,6 @@
 - SystemVerilog case gotchas: `casex`, full vs parallel case, `unique` and `priority`
 - How simulation can hide or spread X values
 - Implement DFFs (synchronous and asynchronous reset, enable) and latch in Verilog
-- Mentally synthesize a given RTL module, find its critical path, and spot bugs that lint and synthesis don't flag
 - Scale a parallel compare-and-select block to many more entries
 - Difference between a Mealy and Moore FSM
 - How to select between a Mealy and Moore FSM
@@ -138,7 +137,6 @@
 - Debounce a noisy input
 - Draw the state diagram of an elevator controller
 - Design a controller FSM for a device with sensors and safety interlocks
-- Design a round-robin arbiter
 - Build a skid buffer for a ready/valid interface
 - Implement malloc and free in hardware
 

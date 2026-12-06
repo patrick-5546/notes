@@ -4,7 +4,7 @@
 
 - **Inside an FPGA** — LUTs, FFs, CLBs or slices, dual-port BRAM, hardened DSP (multiply and add), SERDES transceivers, I/O blocks, PLL or MMCM, **routing fabric**
 - **Design flow** — synthesis → map → place → route → timing analysis → bitstream
-- **Where clocks come from** — PLL or MMCM, external oscillators, clock-capable I/O; global clock trees
+- **Where clocks come from** — [Timing, Clocks and Reset](./timing_clocks_reset.md#essentials)
 - **Constraints** — clock period (SDC or XDC), I/O pin assignment, false and multicycle paths
 - **Power** — static vs dynamic; clock gating; reduce toggling
 
@@ -18,22 +18,44 @@
 </figure>
 
 1. **Synthesis:** break logic into LUTs
+    - RTL → netlist of device primitives + timing constraints
+        - FPGA primitives: LUTs, FFs, memory → distRAM/BRAM, arithmetic → DSP, carry-chains
     - A $n$-input LUT can make any $n$-input function, combinational or sequential
         - It's a $2^n \times 1$ SRAM and a mux
+        - Usually 4–6 inputs
         - FFs pair with LUTs in a slice
+            - A mux picks the combinational or registered output
 2. **Mapping/placing:** place LUTs into CLBs such that
     - Connected LUTs are close to each other
     - Critical path is approximately minimized
+    - Map: group LUTs + FFs into slices/CLBs; decide what goes in BRAM vs distRAM
+    - Place: assign each packed primitive to a physical location
 3. **Routing:** connecting logic blocks together
     - Uses programmable switches: NMOS acts as conductor when the configuration bit (part of bitstream) is 1, connecting the tracks
     - Connects CLBs with segments of varying lengths
         - Shorter segments minimize delay, noise, and crosstalk
         - Longer segments have extra capacitance and limited quantity, but minimize the number of segments needed
-    - Switch boxes and segment lengths are often the real timing and area limiter
+    - Switch boxes and segment lengths are often the real area limiter
+        - As a timing limiter: [Timing, Clocks and Reset](./timing_clocks_reset.md#key-facts)
 4. **Timing analysis:** looks for timing violations
     - Path delay is sum of all logic and wire delays
+    - STA: iteratively check setup/hold against constraints across all paths until slack ≥ 0 at target Fmax
+5. **Bitstream generation:** serialize LUT contents + routing config and load into SRAM
 
 Tool fluency: run a basic Vivado or Quartus build, read a timing report, and bring up a simple system.
+
+### I/O Blocks
+
+- I/O blocks connect the FPGA to the outside world
+    - Sit next to the I/O pins
+    - Can receive or send data, or stay idle
+    - Buffer per pin → drive out, read in, or both
+        - Output buffer (driver): internal logic → pin; tri-state with output enable (OE)
+            - OE = 1 → drives 0/1 onto the pin; OE = 0 → high-Z (disconnected / floating)
+            - High-Z = 3rd state → lets the pin flip to input, or many drivers share one wire (bus)
+        - Input buffer (receiver): pin → fabric; conditions the signal (threshold, I/O standard LVCMOS / LVDS)
+        - Bidirectional pin = input buffer + tri-state output buffer on the same pin; OE picks the direction
+        - Registered I/O: optional flops at the pin (IOB / DDR) → better setup/hold, DDR rates
 
 ### On-Chip Debug
 
@@ -49,10 +71,10 @@ ILA or SignalTap (embedded logic analyzer), VIO or ISSP: a last resort vs catchi
 - **Cycle-based** (Verilator): RTL → C++, one settled evaluation per edge, dependency-sorted → 2-state, no delays, glitches or X; 10–100× faster; synthesizable subset, C++ testbench; free, used in CI
     - Slower if it can't prove the dependency graph is acyclic: it schedules statically at compile time and treats a whole signal, vector or array as one node, so it iteratively re-evaluates until settled
 - **Stratified queue** (per time step, in order): Active (blocking, combinational) → Inactive (`#0`) → **NBA** (apply `<=`) → Observed (assertions) → Reactive (testbench) → Postponed (`$strobe`)
-    - Right-hand sides are sampled in Active and written in NBA → no `<=` races
+    - How `<=` uses the NBA region: [Logic and Synthesis](./logic_synthesis.md#key-facts)
     - Within a region, the order is arbitrary: blocking assignments to the same signal race
 - **Cycle-based ≠ event-driven** when: X or Z (reset and initialization bugs hide as 0), glitches, `#delay`, asynchronous logic and CDC, races, gate level with SDF
-- **Event-driven ≠ silicon**: X is a model, not real (optimism and pessimism); no metastability; no analog effects (IR drop, crosstalk, PVT)
+- **Event-driven ≠ silicon**: X is a model, not real ([optimism and pessimism](./systemverilog_fsms.md#key-facts)); no metastability; no analog effects (IR drop, crosstalk, PVT)
     - Ladder: cycle-based → event-driven → gate level with SDF → silicon: fidelity ↑, speed ↓
 
 ### Power Dissipation
@@ -104,8 +126,7 @@ As digital circuits shrink (and chip voltages decrease):
         - Block or module level (coarse) → gate a whole idle subsystem; largest saving, simplest enable
         - Pipeline level → gate an inactive stage from its `valid` or stall state; preserve the control and state needed to restart
         - Register level (fine) → clock enable when a register would otherwise reload the same value; smaller saving vs gating overhead
-        - ASIC → use a latch-based ICG cell: latch the enable while the clock is low, so it stays stable while the clock is high; never a raw combinational `clk & en`
-        - FPGA → prefer the native FF clock enable; gate a regional or global clock only through dedicated resources such as `BUFGCE`, not LUT logic
+        - Gating circuits for ASIC and FPGA: [Timing, Clocks and Reset](./timing_clocks_reset.md#key-facts)
     - **Operand isolation** → hold the inputs of an unused combinational block constant, so its internal nodes don't toggle
     - **Glitch reduction** → balance reconvergent paths, register late high-fanout controls; registers cost latency and area
     - Reduce unnecessary transitions: update only on change, encode high-activity buses and state appropriately, disable unused interfaces
@@ -140,23 +161,18 @@ As digital circuits shrink (and chip voltages decrease):
     - False path: a path that's never functionally sampled, or that crosses asynchronous domains
     - Multicycle path: data that can take multiple cycles to settle
 - SERDES transceivers convert wide parallel fabric data to a high-speed serial line
-    - PMA: analog serializer and deserializer
-    - PCS: line coding, comma alignment, elastic buffer (absorbs the difference between the RX-recovered and local fabric clocks)
-    - Minimize latency with a shallow or bypassed elastic buffer, and parse a packet as it deserializes
-- Clock-capable I/O: special I/O for external clocks, which feed global and regional clock buffers
+    - Their PMA and PCS: [Networking Datapaths](./networking.md#pma-and-pcs)
 
 ## Standard questions
 
 - Architecture
     - Describe the building blocks inside an FPGA
-    - Explain what limits timing and area on an FPGA
-    - Explain where an FPGA's clocks come from
+    - Explain what limits area on an FPGA
     - Explain what DSP slices and carry chains are for
-    - Describe the parts of a serial transceiver
     - Decide what to revisit when an FPGA prototype becomes an ASIC
 - Flow and tools
     - Walk through the implementation flow, and what can fail at each step
-    - Constrain a design: clocks, I/O, false and multicycle paths
+    - Constrain a design: clocks and generated clocks, I/O, false and multicycle paths
     - Debug and fix a timing failure after place and route
     - Choose between on-chip debug and simulation to find a bug
     - Compare event-driven and cycle-based simulators

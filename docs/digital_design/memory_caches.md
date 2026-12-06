@@ -60,6 +60,9 @@ ECC detects or corrects bit flips, to protect BRAM and links: parity vs Hamming 
 
 ## Key facts
 
+- **distRAM vs BRAM**: distRAM: made of LUTs, async/comb read, tiny, good for small FIFOs/shift-regs. BRAM: dedicated, registered (≥1-cycle) read, big, true/simple dual-port.
+    - A LUT's SRAM ([FPGA Design Process](./fpga_tools_power.md#fpga-design-process)) has 2 modes: logic mode (read only) and RAM mode (writable at runtime, add sync write port) → fewer LUTs than building memories from flops
+    - BRAM can read or write from each port with their own clock
 - Tiling for depth adds read decode logic and an N:1 output mux → may have to pipeline
 - Mapping a key to a value
     - Direct-indexed: use the key as the address; use when the key space is small or dense
@@ -75,13 +78,14 @@ ECC detects or corrects bit flips, to protect BRAM and links: parity vs Hamming 
         - Like a cache's tag compare
 - BRAM read latency $L$ can be > 1; to pipeline the reads:
     - Shift register for valid and metadata
-    - Backpressure: size the output FIFO to $L+1$
+    - Backpressure: size the output FIFO as in [Clock Domain Crossing and FIFOs](./cdc_fifos.md#key-facts)
 - URAM: large 288 Kb hard block, but fixed width, single clock, and dual-port with port B only having half the clock cycle to meet timing
 
 ## Standard questions
 
 - Memories
     - Compare SRAM, DRAM and ROM
+    - When to use distributed RAM vs block RAM
     - Build a wider or deeper memory from block RAMs
     - Size a table in block RAM: block count, latency and device fit
 - Lookup

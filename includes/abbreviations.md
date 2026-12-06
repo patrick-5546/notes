@@ -16,7 +16,6 @@
 *[CI]: Continuous Integration
 *[CLA]: Carry Lookahead Adder
 *[CLAs]: Carry Lookahead Adders
-*[CLB]: Configurable Logic Block
 *[CLBs]: Configurable Logic Blocks
 *[CLI]: Command Line Interface
 *[CPF]: Common Power Format

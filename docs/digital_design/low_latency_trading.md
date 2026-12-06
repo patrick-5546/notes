@@ -180,7 +180,7 @@ flowchart LR
 - Event-driven: each market update triggers immediate processing (no polling / batching); decouples producers from consumers
 - Lock-free queue: pass events producer → consumer(s) without locks
     - Locks cause contention / blocking / context switches → jitter; use atomic ops (CAS) instead
-        - CAS (compare-and-swap): atomic "if value == expected, set to new"; fail → retry loop, never blocks
+        - CAS (compare-and-swap): [Software Reference](../interviews/software/sw_reference.md#concurrency)
     - → higher throughput + lower, more deterministic latency
     - Usually an SPSC ring buffer, such as the LMAX Disruptor
         - SPSC (single-producer single-consumer): one writer + one reader → no contention, just need atomic indices
@@ -189,7 +189,7 @@ flowchart LR
             - No hot-path allocation, cache-friendly
         - LMAX Disruptor: famous optimized ring buffer (built by an exchange)
             - Reusable slots + sequence barriers → millions of msgs/s at sub-µs
-    - Busy-poll / spin instead of sleep → pick up the next event in ns (burns a core)
+    - Busy-poll / spin instead of sleep → pick up the next event in ns ([tradeoff](../interviews/software/sw_reference.md#concurrency))
     - Mechanical sympathy: cache-line aligned (avoid false sharing), contiguous for cache locality
     - Hot path: CPU pinning + core isolation (no scheduler jitter), preallocated slots / zero-copy (no malloc/GC)
     - Bounded → needs a backpressure policy when full (overwrite oldest / drop)
@@ -317,7 +317,7 @@ flowchart LR
     - Memory accesses that drop out of cache add latency
 - FPGA-accelerated trading: replace the NIC with an FPGA
     - Place all the logic needed to make a trading decision as close as possible to the network
-    - FPGA is faster: it starts on a packet as it arrives ([Networking Datapaths](networking.md)), with no PCIe, SW, or scheduling issues
+    - FPGA is faster: it starts on a packet as it arrives ([Networking Datapaths](networking.md#key-facts)), with no PCIe, SW, or scheduling issues
 - Path: market data → MAC → market data handling → trading logic → order formatting → TCP stack → output MAC → order entry
     - MAC: unpacks the Ethernet protocols, physical layer → network stream
     - Market data handling: filters out unneeded data, like Ethernet/IPv4/UDP headers and unwanted stocks
@@ -336,9 +336,8 @@ flowchart LR
     - PCIe: status and control; a SW application checks the FPGA logic, controls the filters, or turns them on/off
 - The loop is the critical/hot path: make it as fast as possible
 - FPGA acts on information from the previous packet; can't do anything with the first packet
-- Technical goals: minimize pipelining, close timing harder to save a clock cycle, hand-design everything on the hot path
-- Floating point relies on libraries; not as efficient
-- Fixed point may have rounding errors
+- Technical goals: [minimize pipelining](timing_clocks_reset.md#key-facts), close timing harder to save a clock cycle, hand-design everything on the hot path
+- Fixed vs floating point: [Arithmetic and DSP](arithmetic_dsp.md#fixed-vs-floating-point)
 - Requirements
     - No useless logic: every clock cycle matters
     - Memory intensive (decision logic with parameters) → high memory utilization, hard timing closure, difficult place and route
@@ -359,25 +358,8 @@ flowchart LR
 
 ### FPGA Building Blocks
 
-[FPGA Architecture, Tools and Power](fpga_tools_power.md) covers LUTs, CLBs, routing, and the design flow (Vivado, Quartus).
-
-- CLB: LUT, flop, and mux, combined to build complex hardware units; the mux picks the combinational or registered logic
-- LUT: hard-coded if-else table that maps inputs to outputs, usually 4–6 inputs
-- I/O blocks connect the FPGA to the outside world
-    - Sit next to the I/O pins
-    - Can receive or send data, or stay idle
-    - Buffer per pin → drive out, read in, or both
-        - Output buffer (driver): internal logic → pin; tri-state with output enable (OE)
-            - OE = 1 → drives 0/1 onto the pin; OE = 0 → high-Z (disconnected / floating)
-            - High-Z = 3rd state → lets the pin flip to input, or many drivers share one wire (bus)
-        - Input buffer (receiver): pin → fabric; conditions the signal (threshold, I/O standard LVCMOS / LVDS)
-        - Bidirectional pin = input buffer + tri-state output buffer on the same pin; OE picks the direction
-        - Registered I/O: optional flops at the pin (IOB / DDR) → better setup/hold, DDR rates
-- Comparison
-    - CPU: maximum flexibility, at the cost of speed/predictability
-    - GPU: complex ASIC for graphics/ML
-    - FPGA: faster, but still reprogrammable
-    - ASIC: most efficient and fastest, at the cost of only one function; expensive, time-consuming to make
+[FPGA Architecture, Tools and Power](fpga_tools_power.md#fpga-design-process) covers LUTs, CLBs, routing, the design flow (Vivado, Quartus), and [I/O blocks](fpga_tools_power.md#io-blocks).
+[Logic and Synthesis](logic_synthesis.md#asic-vs-fpga-vs-processor) compares FPGAs with CPUs, GPUs and ASICs.
 
 ### Software
 

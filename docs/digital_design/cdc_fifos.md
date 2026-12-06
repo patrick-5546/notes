@@ -12,7 +12,7 @@
 
 - **Buffer sizing**: in-rate $x$, drain-rate $y$, idle $N$ → required depth; how **backpressure** changes it
 - Outstanding-reads sizing: block reads memory with RTT $x$ → in-flight reads (= buffering) to sustain line rate
-- **Scheduling / queueing**: FIFO ordering, head-of-line blocking, **virtual output queues**
+- **Scheduling / queueing**: [Networking Datapaths](./networking.md#scheduling-and-queueing)
 - `set_clock_groups -asynchronous`: tells STA not to time paths between the listed clocks
 - Endianness-conversion FIFO (big ↔ little); fast→slow vs slow→fast
 
@@ -103,6 +103,7 @@ $$
 - Backpressure (applies to both)
     - Almost-full = assert at $\text{DEPTH} - N$ (not full); need to reserve slot for max in-flight
     - $N$ = in-flight during stop loop = $x \cdot L_{loop}$; $\text{DEPTH} = N + W$ ($W$ = burst-tolerance knob, min 1)
+        - Pipelined reads from a memory with read latency $L$: size the output FIFO to $L+1$
     - Fire-and-forget i/f: $N = x \cdot L$ (can't recall) → expensive
     - rdy/vld i/f: $N$ shrinks to ready-path latency, but long timing path
     - Tradeoff: backpressure trades throughput for area
@@ -125,8 +126,7 @@ $$
 - Size a buffer with and without backpressure
 - Handle overflow when the producer can't be stopped
 - Size a FIFO that hides a memory's read latency
-- Size outstanding reads to sustain bandwidth across a memory round trip
-- Head-of-line blocking in input-queued switches
+- Size outstanding reads to sustain bandwidth across a memory or PCIe round trip
 
 ## References
 
