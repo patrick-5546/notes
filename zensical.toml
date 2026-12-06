@@ -148,13 +148,6 @@ name = "Email"
 
 [project.plugins.glightbox]
 
-[project.plugins.llmstxt]
-full_output = "llms-full.txt"
-sections."About" = ["index.md", "profile.md"]
-sections."Setup" = ["setup/*.md"]
-sections."Internship Preparation" = ["internship_prep/*.md"]
-sections."Reference" = ["reference/*.md"]
-
 [project.plugins.redirects.redirect_maps]
 "reference/mkdocs.md" = "reference/zensical.md"
 
