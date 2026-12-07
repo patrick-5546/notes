@@ -47,7 +47,7 @@ On Windows, use WSL.
 ## CI
 
 - The [CI workflow](.github/workflows/ci.yml) runs `make lint` and `make build` on every push and pull request.
-- The [Links workflow](.github/workflows/links.yml) runs `make links` weekly, and on pull requests that change it or `lychee.toml`.
+- The [Links workflow](.github/workflows/links.yml) runs `make links` weekly, and on pull requests that change it or `pyproject.toml`, which has lychee's settings.
 - The [Deploy workflow](.github/workflows/deploy.yml) publishes the site on every push to main.
 
 ## Updating Dependencies
