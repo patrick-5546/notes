@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "My notes on various programming-related topics"
 requires-python = ">=3.15,<3.16"
 dependencies = [
-    "zensical>=0.1.5",
+    "zensical>=0.1.6",
 ]
 
 [tool.uv]
@@ -60,7 +60,7 @@ exclude_loopback = true
 [dependency-groups]
 dev = [
     "actionlint-py>=1.7.12.25",
-    "rumdl>=0.3.10",
+    "rumdl>=0.4.2",
     "shellcheck-py>=0.11.0.1",
     "typos>=1.53.0",
     "zizmor>=1.33.1",
