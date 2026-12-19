@@ -19,7 +19,7 @@ using keyboard shortcuts. It helps with terminal organization, for example havin
 build, and run commands. You can also detach and reattach to tmux sessions, which is especially useful for
 interacting with servers via the CLI.
 
-Configuration file: [`.tmux.conf`](https://github.com/patrick-5546/dotfiles/blob/main/dot_tmux.conf).
+Configuration file: [`tmux.conf`](https://github.com/patrick-5546/dotfiles/blob/main/dot_config/tmux/tmux.conf).
 
 Resources:
 
