@@ -30,7 +30,7 @@ Estimates disk usage of the given files or directories.
 | Command     | Description                          |
 | ----------- | ------------------------------------ |
 | `du -ha <file/directory>` | Get size of each file within the directory recursively |
-| `du -h --max-depth=1 <directory>` | Get size of directories up to the first level |
+| `du -hd 1 <directory>` | Get size of directories up to the first level |
 | `du -hs` | Get only the size of the current working directory |
 
 Resources:
@@ -43,8 +43,8 @@ Recursively searches for files and directories.
 
 | Command | Description |
 | ------- | ----------- |
-| `find -type f -iname <filename>` | Search for files by name, ignoring case |
-| `find -type f -name '*.<file_extension>'` | Search for files by extension |
+| `find . -type f -iname <filename>` | Search for files by name, ignoring case |
+| `find . -type f -name '*.<file_extension>'` | Search for files by extension |
 
 Resources:
 
@@ -78,6 +78,18 @@ Read contents of a file or command output quickly and without filling up termina
 Resources:
 
 - [Linuxize less guide](https://linuxize.com/post/less-command-in-linux/)
+
+## rsync
+
+Copies and synchronizes files, locally or over [SSH](./ssh.md).
+
+| Command | Description |
+| ------- | ----------- |
+| `rsync -azPh <src>/ <dest>/` | Copy the contents of a directory, showing progress and keeping partial transfers |
+| `rsync -azPh --dry-run <src>/ <dest>/` | List what would be copied |
+| `rsync -azPh --delete <src>/ <dest>/` | Also delete files in `<dest>` that aren't in `<src>` |
+
+Without the trailing slash on `<src>/`, rsync copies the directory itself into `<dest>`.
 
 ## screen
 
@@ -117,6 +129,16 @@ I use screen to perform long-running tasks on a remote machine. It enables me to
 Resources:
 
 - [Linuxize screen guide](https://linuxize.com/post/how-to-use-linux-screen/)
+
+## tar
+
+Creates and extracts archives.
+
+| Command | Description |
+| ------- | ----------- |
+| `tar -xf <archive>.tar.gz` | Extract an archive |
+| `tar -czf <archive>.tar.gz <directory>` | Create a compressed archive |
+| `tar -tf <archive>.tar.gz` | List an archive's contents |
 
 ## Additional Guides
 
