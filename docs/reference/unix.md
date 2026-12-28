@@ -80,6 +80,18 @@ Resources:
 
 - [Linuxize less guide](https://linuxize.com/post/less-command-in-linux/)
 
+## rsync
+
+Copies and synchronizes files, locally or over [SSH](./ssh.md).
+
+| Command | Description |
+| ------- | ----------- |
+| `rsync -azPh <src>/ <dest>/` | Copy the contents of a directory, showing progress and keeping partial transfers |
+| `rsync -azPh --dry-run <src>/ <dest>/` | List what would be copied |
+| `rsync -azPh --delete <src>/ <dest>/` | Also delete files in `<dest>` that aren't in `<src>` |
+
+Without the trailing slash on `<src>/`, rsync copies the directory itself into `<dest>`.
+
 ## screen
 
 I use screen to perform long-running tasks on a remote machine. It enables me to connect and disconnect from the machine
@@ -118,6 +130,16 @@ I use screen to perform long-running tasks on a remote machine. It enables me to
 Resources:
 
 - [Linuxize screen guide](https://linuxize.com/post/how-to-use-linux-screen/)
+
+## tar
+
+Creates and extracts archives.
+
+| Command | Description |
+| ------- | ----------- |
+| `tar -xf <archive>.tar.gz` | Extract an archive |
+| `tar -czf <archive>.tar.gz <directory>` | Create a compressed archive |
+| `tar -tf <archive>.tar.gz` | List an archive's contents |
 
 ## Additional Guides
 
