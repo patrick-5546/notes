@@ -31,7 +31,6 @@ Estimates disk usage of the given files or directories.
 | ----------- | ------------------------------------ |
 | `du -ha <file/directory>` | Get size of each file within the directory recursively |
 | `du -hd 1 <directory>` | Get size of directories up to the first level |
-| `du -hd 1 <directory> | sort -h` | Same, sorted by size |
 | `du -hs` | Get only the size of the current working directory |
 
 Resources:
