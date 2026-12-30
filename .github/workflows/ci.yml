@@ -28,7 +28,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Lint
         env:
-          # zizmor's online audits check the pinned actions against GitHub.
+          # arbitre's online checks look up the pinned actions on GitHub.
+          ARBITRE_ONLINE: "1"
           GH_TOKEN: ${{ github.token }}
         run: make lint
 
