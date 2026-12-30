@@ -20,8 +20,7 @@ Currently my configuration looks a lot more like my [Unix terminal configuration
     - The fonts I use can be found in [`windows/fonts/`](https://github.com/patrick-5546/setup/tree/master/windows/fonts)
       of my setup repository (currently I only use FiraCode)
 
-2. My settings, themes, and profiles can be found in [`reference_dotfiles/windows_terminal/windows_terminal_settings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/windows_terminal/windows_terminal_settings.json)
-   of the dotfiles repository
+2. Customize the settings, themes, and profiles
     - The icons I use can be found in [`windows/icons/`](https://github.com/patrick-5546/setup/tree/master/windows/icons) of my setup repository
 
 ## Shortcuts
