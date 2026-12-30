@@ -52,10 +52,8 @@ It is also extremely configurable, with its settings and keyboard shortcuts bein
 To get Vim keybindings in VS Code I use the [Vim extension](https://marketplace.visualstudio.com/items?itemName=vscodevim.vim).
 You can enable various features in its settings, which include some Vim extensions and using a `.vimrc`.
 
-I use VS Code's built-in Settings Sync to sync my configuration, but have copied some of my configuration files to my dotfiles repository for your reference:
-
-- [`reference_dotfiles/vscode/keybindings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/vscode/keybindings.json)
-- [`reference_dotfiles/vscode/settings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/vscode/settings.json)
+I use VS Code's built-in Settings Sync to sync my configuration, but have copied some of my settings to my dotfiles repository for your reference:
+[`reference_dotfiles/vscode/settings.json`](https://github.com/patrick-5546/dotfiles/blob/main/reference_dotfiles/vscode/settings.json)
 
 Resources:
 
