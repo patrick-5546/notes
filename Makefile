@@ -28,12 +28,11 @@ build: ## Build the site into site/; a broken link fails it
 format: ## Fix what rumdl can in Markdown
 	$(UV_RUN) rumdl fmt .
 
-# actionlint also runs shellcheck on the workflows' scripts. zizmor's online audits need GH_TOKEN.
+# arbitre also runs shellcheck on the workflows' scripts. ARBITRE_ONLINE=1 adds its online checks.
 lint: ## Markdown, spelling and the GitHub workflows
 	$(UV_RUN) rumdl check .
 	$(UV_RUN) typos
-	$(UV_RUN) actionlint
-	$(UV_RUN) zizmor --quiet $(if $(filter undefined,$(origin GH_TOKEN)),--offline) .github
+	$(UV_RUN) arbitre
 
 # lychee is large, so it has its own dependency group. This task installs that group alone, so a
 # download that only the other tools need can't fail it.
